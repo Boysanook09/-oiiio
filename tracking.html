@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดตามสถานะการซ่อม - T&K Electrical</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="src/tracking.css">
+</head>
+<body>
+    <div class="tracking-container">
+        <header class="tracking-header">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                กลับหน้าหลัก
+            </a>
+            <h1>ติดตามสถานะการซ่อม</h1>
+            <p>ตรวจสอบสถานะงานซ่อมแบบ Real-time</p>
+        </header>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-box">
+                <div class="search-input-group">
+                    <input type="text" id="trackingInput" placeholder="ใส่รหัสจองหรือเบอร์โทรศัพท์">
+                    <button class="search-btn" id="searchBtn">
+                        <i class="fas fa-search"></i>
+                        ค้นหา
+                    </button>
+                </div>
+                <p class="search-hint">
+                    <i class="fas fa-info-circle"></i>
+                    สามารถใส่รหัสจอง (เช่น REP20240816001) หรือเบอร์โทรศัพท์
+                </p>
+            </div>
+        </div>
+
+        <!-- Tracking Results -->
+        <div class="tracking-results" id="trackingResults" style="display: none;">
+            <!-- Job Info Card -->
+            <div class="job-info-card">
+                <div class="job-header">
+                    <div class="job-title">
+                        <h2 id="jobTitle">ซ่อมตู้เย็น Samsung</h2>
+                        <span class="job-id" id="jobId">#REP20240816001</span>
+                    </div>
+                    <div class="job-status">
+                        <span class="status-badge" id="statusBadge">กำลังดำเนินการ</span>
+                        <span class="payment-badge" id="paymentBadge">ชำระหลังซ่อมเสร็จ</span>
+                    </div>
+                </div>
+                
+                <div class="job-details">
+                    <div class="detail-item">
+                        <i class="fas fa-user"></i>
+                        <span>ลูกค้า:</span>
+                        <span id="customerName">คุณสมชาย ใจดี</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-phone"></i>
+                        <span>เบอร์โทร:</span>
+                        <span id="customerPhone">063-671-8151</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-calendar"></i>
+                        <span>วันที่จอง:</span>
+                        <span id="bookingDate">16 สิงหาคม 2567</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-clock"></i>
+                        <span>เวลานัดหมาย:</span>
+                        <span id="appointmentTime">09:00 - 12:00</span>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>ที่อยู่:</span>
+                        <span id="customerAddress">123/45 หมู่ 2 ตำบลในเมือง อำเภอเมืองสุรินทร์</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cost Information Card -->
+            <div class="cost-info-card" id="costInfoCard">
+                <div class="cost-header">
+                    <h3><i class="fas fa-receipt"></i> ข้อมูลค่าใช้จ่าย</h3>
+                    <span class="cost-status" id="costStatus">รอการตรวจสอบ</span>
+                </div>
+                
+                <!-- Initial Estimate -->
+                <div class="cost-section">
+                    <h4>ประมาณการเบื้องต้น</h4>
+                    <div class="cost-breakdown">
+                        <div class="cost-item">
+                            <span>ค่าตรวจสอบ</span>
+                            <span>฿200</span>
+                        </div>
+                        <div class="cost-item">
+                            <span>ค่าเดินทาง</span>
+                            <span>฿100</span>
+                        </div>
+                        <div class="cost-item total">
+                            <span>รวมค่าใช้จ่ายขั้นต้น</span>
+                            <span id="initialTotal">฿300</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parts Quote Section -->
+                <div class="parts-quote-section" id="partsQuoteSection" style="display: none;">
+                    <h4>ใบเสนอราคาอะไหล่และค่าแรง</h4>
+                    <div class="quote-status">
+                        <i class="fas fa-clock"></i>
+                        <span>ช่างกำลังตรวจสอบและจะแจ้งราคาในขั้นตอนถัดไป</span>
+                    </div>
+                    
+                    <div class="parts-list" id="partsList" style="display: none;">
+                        <!-- Parts will be dynamically added here -->
+                    </div>
+                    
+                    <div class="quote-actions" id="quoteActions" style="display: none;">
+                        <button class="btn btn-success" id="approveQuoteBtn">
+                            <i class="fas fa-check"></i>
+                            อนุมัติราคา
+                        </button>
+                        <button class="btn btn-secondary" id="contactTechnicianBtn">
+                            <i class="fas fa-phone"></i>
+                            ติดต่อช่าง
+                        </button>
+                        <button class="btn btn-danger" id="rejectQuoteBtn">
+                            <i class="fas fa-times"></i>
+                            ไม่ซ่อม
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Final Bill Section -->
+                <div class="final-bill-section" id="finalBillSection" style="display: none;">
+                    <h4>ใบเสร็จสุดท้าย</h4>
+                    <div class="final-breakdown">
+                        <div class="cost-item">
+                            <span>ค่าแรง</span>
+                            <span id="laborCost">฿0</span>
+                        </div>
+                        <div class="cost-item">
+                            <span>ค่าอะไหล่</span>
+                            <span id="partsCost">฿0</span>
+                        </div>
+                        <div class="cost-item">
+                            <span>ค่าเดินทาง</span>
+                            <span>฿100</span>
+                        </div>
+                        <div class="cost-item total">
+                            <span>รวมทั้งหมด</span>
+                            <span id="finalTotal">฿0</span>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-options" id="paymentOptions">
+                        <h5>ช่องทางชำระเงิน</h5>
+                        <div class="payment-methods">
+                            <button class="payment-method-btn" data-method="cash">
+                                <i class="fas fa-money-bill"></i>
+                                เงินสด
+                            </button>
+                            <button class="payment-method-btn" data-method="transfer">
+                                <i class="fas fa-university"></i>
+                                โอนเงิน
+                            </button>
+                            <button class="payment-method-btn" data-method="promptpay">
+                                <i class="fas fa-qrcode"></i>
+                                PromptPay
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Timeline -->
+            <div class="progress-timeline">
+                <h3><i class="fas fa-route"></i> ความคืบหน้า</h3>
+                <div class="timeline">
+                    <div class="timeline-item completed" data-step="booking">
+                        <div class="timeline-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>จองคิวสำเร็จ</h4>
+                            <p>ได้รับการจองและยืนยันการนัดหมาย</p>
+                            <small>16 ส.ค. 2567 - 08:30</small>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item active" data-step="inspection">
+                        <div class="timeline-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>ตรวจสอบปัญหา</h4>
+                            <p>ช่างกำลังตรวจสอบและวินิจฉัยปัญหา</p>
+                            <small>รอดำเนินการ</small>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-step="quote">
+                        <div class="timeline-icon">
+                            <i class="fas fa-file-invoice"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>แจ้งราคาอะไหล่</h4>
+                            <p>แจ้งรายการและราคาอะไหล่ที่ต้องใช้</p>
+                            <small>รอดำเนินการ</small>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-step="approval">
+                        <div class="timeline-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>รอการอนุมัติ</h4>
+                            <p>รอลูกค้าอนุมัติราคาก่อนเริ่มซ่อม</p>
+                            <small>รอดำเนินการ</small>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-step="repair">
+                        <div class="timeline-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>กำลังซ่อม</h4>
+                            <p>ดำเนินการซ่อมแซมตามที่อนุมัติ</p>
+                            <small>รอดำเนินการ</small>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item" data-step="payment">
+                        <div class="timeline-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>ชำระเงินแล้ว</h4>
+                            <p>ได้รับการชำระเงินผ่าน PromptPay ฿800</p>
+                            <small>16 ส.ค. 2567 - 08:45</small>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item active" data-step="travel">
+                        <div class="timeline-icon">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>ช่างเดินทาง</h4>
+                            <p>ช่างกำลังเดินทางไปที่หน้างาน</p>
+                            <small>กำลังดำเนินการ...</small>
+                            <div class="technician-info">
+                                <img src="https://via.placeholder.com/40x40/667eea/white?text=ช่าง" alt="ช่าง">
+                                <span>ช่างโต้ - เบอร์: 081-234-5678</span>
+                                <button class="call-btn" onclick="window.open('tel:0812345678')">
+                                    <i class="fas fa-phone"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item pending" data-step="inspection">
+                        <div class="timeline-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>ตรวจสอบปัญหา</h4>
+                            <p>ช่างจะตรวจสอบและวินิจฉัยปัญหา</p>
+                            <small>รอดำเนินการ</small>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item pending" data-step="repair">
+                        <div class="timeline-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>ดำเนินการซ่อม</h4>
+                            <p>ช่างจะทำการซ่อมแซมตามปัญหาที่พบ</p>
+                            <small>รอดำเนินการ</small>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item pending" data-step="testing">
+                        <div class="timeline-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>ทดสอบการทำงาน</h4>
+                            <p>ทดสอบเครื่องใช้ไฟฟ้าหลังการซ่อม</p>
+                            <small>รอดำเนินการ</small>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item pending" data-step="completed">
+                        <div class="timeline-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="timeline-content">
+                            <h4>งานเสร็จสิ้น</h4>
+                            <p>งานซ่อมเสร็จสิ้น พร้อมรับประกัน</p>
+                            <small>รอดำเนินการ</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Location (if technician is traveling) -->
+            <div class="live-tracking" id="liveTracking">
+                <h3><i class="fas fa-map-marker-alt"></i> ตำแหน่งช่างแบบ Real-time</h3>
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <div class="technician-marker">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div class="customer-marker">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="route-line"></div>
+                        <div class="eta-info">
+                            <span class="eta-time">เหลือประมาณ 15 นาที</span>
+                            <span class="distance">ระยะทาง 8.5 กม.</span>
+                        </div>
+                    </div>
+                    <div class="location-details">
+                        <div class="location-item">
+                            <i class="fas fa-truck"></i>
+                            <div>
+                                <h4>ตำแหน่งช่าง</h4>
+                                <p>ถนนศรีสุรินทร์ กำลังมุ่งหน้าไปหาคุณ</p>
+                            </div>
+                        </div>
+                        <div class="location-item">
+                            <i class="fas fa-home"></i>
+                            <div>
+                                <h4>ตำแหน่งลูกค้า</h4>
+                                <p>123/45 หมู่ 2 ตำบลในเมือง</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cost Breakdown -->
+            <div class="cost-breakdown">
+                <h3><i class="fas fa-receipt"></i> รายละเอียดค่าใช้จ่าย</h3>
+                <div class="cost-items">
+                    <div class="cost-item">
+                        <span>ค่าตรวจเช็คเบื้องต้น</span>
+                        <span>฿200</span>
+                    </div>
+                    <div class="cost-item">
+                        <span>ค่าบริการซ่อม</span>
+                        <span>฿500</span>
+                    </div>
+                    <div class="cost-item">
+                        <span>ค่าเดินทาง</span>
+                        <span>฿100</span>
+                    </div>
+                    <div class="cost-item total">
+                        <span>รวมทั้งสิ้น</span>
+                        <span>฿800</span>
+                    </div>
+                    <div class="payment-status paid">
+                        <i class="fas fa-check-circle"></i>
+                        <span>ชำระเงินแล้ว - PromptPay</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="tracking-actions">
+                <button class="action-btn contact-btn">
+                    <i class="fas fa-phone"></i>
+                    ติดต่อช่าง
+                </button>
+                <button class="action-btn chat-btn">
+                    <i class="fab fa-line"></i>
+                    แชท LINE
+                </button>
+                <button class="action-btn feedback-btn">
+                    <i class="fas fa-star"></i>
+                    ให้คะแนน
+                </button>
+                <button class="action-btn receipt-btn">
+                    <i class="fas fa-download"></i>
+                    ใบเสร็จ
+                </button>
+            </div>
+        </div>
+
+        <!-- Recent Jobs -->
+        <div class="recent-jobs" id="recentJobs">
+            <h3><i class="fas fa-history"></i> งานล่าสุดของคุณ</h3>
+            <div class="jobs-list">
+                <div class="job-item">
+                    <div class="job-icon">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <div class="job-info">
+                        <h4>ซ่อมแอร์ LG</h4>
+                        <p>#BK20240815001 - เสร็จแล้ว</p>
+                        <small>15 สิงหาคม 2567</small>
+                    </div>
+                    <div class="job-amount">
+                        <span>฿1,200</span>
+                    </div>
+                </div>
+
+                <div class="job-item">
+                    <div class="job-icon">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <div class="job-info">
+                        <h4>ซ่อมเครื่องซักผ้า</h4>
+                        <p>#BK20240810001 - เสร็จแล้ว</p>
+                        <small>10 สิงหาคม 2567</small>
+                    </div>
+                    <div class="job-amount">
+                        <span>฿800</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+            <i class="fas fa-search"></i>
+            <h3>ไม่พบข้อมูล</h3>
+            <p>กรุณาตรวจสอบรหัสจองหรือเบอร์โทรศัพท์อีกครั้ง</p>
+            <button class="btn btn-primary" onclick="document.getElementById('trackingInput').focus()">
+                <i class="fas fa-search"></i>
+                ค้นหาใหม่
+            </button>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div class="modal" id="feedbackModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>ให้คะแนนและรีวิว</h3>
+                <button class="close-btn" onclick="closeFeedbackModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="feedback-form">
+                <div class="rating-section">
+                    <label>ความพึงพอใจโดยรวม</label>
+                    <div class="star-rating" id="overallRating">
+                        <i class="fas fa-star" data-rating="1"></i>
+                        <i class="fas fa-star" data-rating="2"></i>
+                        <i class="fas fa-star" data-rating="3"></i>
+                        <i class="fas fa-star" data-rating="4"></i>
+                        <i class="fas fa-star" data-rating="5"></i>
+                    </div>
+                </div>
+                
+                <div class="rating-section">
+                    <label>คุณภาพงานซ่อม</label>
+                    <div class="star-rating" id="qualityRating">
+                        <i class="fas fa-star" data-rating="1"></i>
+                        <i class="fas fa-star" data-rating="2"></i>
+                        <i class="fas fa-star" data-rating="3"></i>
+                        <i class="fas fa-star" data-rating="4"></i>
+                        <i class="fas fa-star" data-rating="5"></i>
+                    </div>
+                </div>
+
+                <div class="rating-section">
+                    <label>ความรวดเร็ว</label>
+                    <div class="star-rating" id="speedRating">
+                        <i class="fas fa-star" data-rating="1"></i>
+                        <i class="fas fa-star" data-rating="2"></i>
+                        <i class="fas fa-star" data-rating="3"></i>
+                        <i class="fas fa-star" data-rating="4"></i>
+                        <i class="fas fa-star" data-rating="5"></i>
+                    </div>
+                </div>
+
+                <div class="comment-section">
+                    <label>ข้อเสนอแนะ (ไม่บังคับ)</label>
+                    <textarea placeholder="แบ่งปันประสบการณ์ของคุณ..." rows="4"></textarea>
+                </div>
+
+                <div class="feedback-actions">
+                    <button class="btn btn-secondary" onclick="closeFeedbackModal()">ยกเลิก</button>
+                    <button class="btn btn-primary" onclick="submitFeedback()">ส่งรีวิว</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/tracking.js"></script>
+    <script src="src/enhanced-tracking.js"></script>
+</body>
+</html>

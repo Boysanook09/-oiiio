@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บริการของเรา - T&K Electrical</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kanit', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .nav-btn {
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #00ff87, #60efff);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #00ff87, #60efff);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .service-description {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-features li {
+            color: rgba(255, 255, 255, 0.9);
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-features i {
+            color: #00ff87;
+            width: 20px;
+        }
+
+        .service-price {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: rgba(0, 255, 135, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 135, 0.3);
+        }
+
+        .price-tag {
+            color: #00ff87;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .price-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .book-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, #00ff87, #60efff);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 255, 135, 0.3);
+        }
+
+        .warranty-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 3rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+        }
+
+        .warranty-title {
+            color: white;
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .warranty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .warranty-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .warranty-icon {
+            font-size: 2.5rem;
+            color: #00ff87;
+            margin-bottom: 1rem;
+        }
+
+        .warranty-text {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .warranty-desc {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .emergency-section {
+            background: linear-gradient(45deg, #ff4757, #ff3838);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .emergency-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .emergency-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .emergency-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin: 1rem 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .emergency-desc {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 3rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-info {
+            color: white;
+        }
+
+        .contact-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #00ff87;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #00ff87, #60efff);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-bolt"></i> T&K Electrical</h1>
+            <p>บริการซ่อมเครื่องใช้ไฟฟ้าครบวงจร • มืออาชีพ • ราคาย่อมเยา • รับประกันคุณภาพ</p>
+            <div class="nav-buttons">
+                <a href="demo.html" class="nav-btn">
+                    <i class="fas fa-home"></i> หน้าหลัก
+                </a>
+                <a href="booking.html" class="nav-btn">
+                    <i class="fas fa-calendar-plus"></i> จองคิว
+                </a>
+                <a href="login.html" class="nav-btn">
+                    <i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ
+                </a>
+            </div>
+        </div>
+
+        <div class="services-grid">
+            <!-- เครื่องใช้ไฟฟ้าในบ้าน -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-home"></i>
+                </div>
+                <h3 class="service-title">เครื่องใช้ไฟฟ้าในบ้าน</h3>
+                <p class="service-description">
+                    ซ่อมเครื่องใช้ไฟฟ้าในครัวเรือนทุกชนิด พร้อมบริการถึงที่ โดยช่างผู้เชี่ยวชาญ
+                </p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> ตู้เย็น • เครื่องซักผ้า</li>
+                    <li><i class="fas fa-check"></i> เครื่องปรับอากาศ • พัดลม</li>
+                    <li><i class="fas fa-check"></i> เตาไฟฟ้า • หม้อหุงข้าว</li>
+                    <li><i class="fas fa-check"></i> เครื่องกรองน้ำ • เตาอบ</li>
+                    <li><i class="fas fa-check"></i> เตารีด • เครื่องปั่น</li>
+                </ul>
+                <div class="service-price">
+                    <div class="price-tag">เริ่มต้น ฿150</div>
+                    <div class="price-description">ค่าตรวจเช็ค + ราคาซ่อมตามอาการ</div>
+                </div>
+                <a href="booking.html" class="book-btn">
+                    <i class="fas fa-calendar-plus"></i>
+                    จองคิวซ่อม
+                </a>
+            </div>
+
+            <!-- เครื่องใช้ไฟฟ้าสำนักงาน -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <h3 class="service-title">เครื่องใช้ไฟฟ้าสำนักงาน</h3>
+                <p class="service-description">
+                    บริการซ่อมเครื่องใช้ไฟฟ้าสำนักงาน ร้านค้า โรงงานเล็ก ด้วยมาตรฐานสูง
+                </p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> คอมพิวเตอร์ • เครื่องพิมพ์</li>
+                    <li><i class="fas fa-check"></i> เครื่องแฟกซ์ • เครื่องถาดเอกสาร</li>
+                    <li><i class="fas fa-check"></i> เครื่องปรับอากาศขนาดใหญ่</li>
+                    <li><i class="fas fa-check"></i> ระบบไฟฟ้า • ระบบแสงสว่าง</li>
+                    <li><i class="fas fa-check"></i> UPS • เครื่องสำรองไฟ</li>
+                </ul>
+                <div class="service-price">
+                    <div class="price-tag">เริ่มต้น ฿300</div>
+                    <div class="price-description">ตรวจเช็ค + ใบเสนอราคาฟรี</div>
+                </div>
+                <a href="booking.html" class="book-btn">
+                    <i class="fas fa-calendar-plus"></i>
+                    จองคิวซ่อม
+                </a>
+            </div>
+
+            <!-- ระบบไฟฟ้า -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-bolt"></i>
+                </div>
+                <h3 class="service-title">ระบบไฟฟ้าและวงจร</h3>
+                <p class="service-description">
+                    ติดตั้ง ซ่อมแซม และตรวจสอบระบบไฟฟ้า ด้วยความปลอดภัยสูงสุด
+                </p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> ติดตั้งระบบไฟฟ้าใหม่</li>
+                    <li><i class="fas fa-check"></i> เปลี่ยนเบรกเกอร์ • สายไฟ</li>
+                    <li><i class="fas fa-check"></i> ติดตั้งเต้าเสียบ • สวิตช์</li>
+                    <li><i class="fas fa-check"></i> ระบบกราวด์ • ระบบป้องกัน</li>
+                    <li><i class="fas fa-check"></i> ตรวจสอบระบบความปลอดภัย</li>
+                </ul>
+                <div class="service-price">
+                    <div class="price-tag">เริ่มต้น ฿500</div>
+                    <div class="price-description">ตรวจสอบ + ประเมินราคาฟรี</div>
+                </div>
+                <a href="booking.html" class="book-btn">
+                    <i class="fas fa-calendar-plus"></i>
+                    จองคิวซ่อม
+                </a>
+            </div>
+
+            <!-- บริการฉุกเฉิน -->
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fas fa-ambulance"></i>
+                </div>
+                <h3 class="service-title">บริการฉุกเฉิน 24 ชม.</h3>
+                <p class="service-description">
+                    บริการซ่อมฉุกเฉิน 24 ชั่วโมง สำหรับปัญหาไฟฟ้าที่ต้องแก้ไขด่วน
+                </p>
+                <ul class="service-features">
+                    <li><i class="fas fa-check"></i> ไฟดับ • ไฟกระพริบ</li>
+                    <li><i class="fas fa-check"></i> เบรกเกอร์ตก • ช็อตไฟฟ้า</li>
+                    <li><i class="fas fa-check"></i> เครื่องใช้ไฟฟ้าเสียฉับพลัน</li>
+                    <li><i class="fas fa-check"></i> ระบบไฟฟ้าผิดปกติ</li>
+                    <li><i class="fas fa-check"></i> บริการถึงที่ภายใน 2 ชม.</i>
+                </ul>
+                <div class="service-price">
+                    <div class="price-tag">เริ่มต้น ฿800</div>
+                    <div class="price-description">ค่าเรียกฉุกเฉิน + ค่าซ่อม</div>
+                </div>
+                <a href="tel:081-234-5678" class="book-btn" style="background: linear-gradient(45deg, #ff4757, #ff3838);">
+                    <i class="fas fa-phone"></i>
+                    โทรฉุกเฉิน
+                </a>
+            </div>
+        </div>
+
+        <!-- ส่วนรับประกัน -->
+        <div class="warranty-section">
+            <h2 class="warranty-title">
+                <i class="fas fa-shield-alt"></i>
+                รับประกันคุณภาพทุกการซ่อม
+            </h2>
+            <p style="color: rgba(255, 255, 255, 0.8); font-size: 1.1rem; margin-bottom: 2rem;">
+                เราให้ความมั่นใจในทุกการซ่อม ด้วยการรับประกันที่ครอบคลุมและบริการหลังการขายที่ดีเยี่ยม
+            </p>
+            <div class="warranty-grid">
+                <div class="warranty-item">
+                    <div class="warranty-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="warranty-text">รับประกันงานซ่อม 30 วัน</div>
+                    <div class="warranty-desc">รับประกันคุณภาพการซ่อมทุกชิ้นงาน หากเสียซ้ำ ซ่อมฟรี</div>
+                </div>
+                <div class="warranty-item">
+                    <div class="warranty-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <div class="warranty-text">รับประกันอะไหล่ 90 วัน</div>
+                    <div class="warranty-desc">อะไหล่ทุกชิ้นมีรับประกัน พร้อมใบรับรองคุณภาพ</div>
+                </div>
+                <div class="warranty-item">
+                    <div class="warranty-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <div class="warranty-text">บริการหลังการขาย</div>
+                    <div class="warranty-desc">คำแนะนำการใช้งาน และติดตามผลการซ่อมฟรี</div>
+                </div>
+                <div class="warranty-item">
+                    <div class="warranty-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="warranty-text">ใบรับรองมาตรฐาน</div>
+                    <div class="warranty-desc">ช่างได้รับการรับรอง พร้อมใบประกาศนียบัตร</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ส่วนติดต่อฉุกเฉิน -->
+        <div class="emergency-section">
+            <h2 class="emergency-title">
+                <i class="fas fa-phone-alt"></i>
+                โทรฉุกเฉิน 24 ชั่วโมง
+            </h2>
+            <div class="emergency-number">081-234-5678</div>
+            <p class="emergency-desc">
+                <i class="fas fa-clock"></i>
+                บริการตลอด 24 ชั่วโมง • ตอบรับภายใน 2 ชั่วโมง • ครอบคลุมทั่วกรุงเทพและปริมณฑล
+            </p>
+        </div>
+
+        <!-- ส่วนติดต่อ -->
+        <div class="contact-section">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3 class="contact-title">
+                        <i class="fas fa-map-marker-alt"></i>
+                        ที่อยู่และการติดต่อ
+                    </h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div>
+                            <strong>T&K Electrical Service Center</strong><br>
+                            123/45 ถนนรามคำแหง แขวงหัวหมาก<br>
+                            เขตบางกะปิ กรุงเทพฯ 10240
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <strong>โทรศัพท์:</strong> 02-123-4567<br>
+                            <strong>มือถือ:</strong> 081-234-5678
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <strong>อีเมล:</strong> info@tk-electrical.com<br>
+                            <strong>LINE ID:</strong> @tk-electrical
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <h3 class="contact-title">
+                        <i class="fas fa-clock"></i>
+                        เวลาทำการ
+                    </h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-calendar-week"></i>
+                        </div>
+                        <div>
+                            <strong>จันทร์ - เสาร์:</strong> 08:00 - 18:00<br>
+                            <strong>อาทิตย์:</strong> 09:00 - 17:00
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                        <div>
+                            <strong>บริการฉุกเฉิน:</strong><br>
+                            ตลอด 24 ชั่วโมง ทุกวัน
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map"></i>
+                        </div>
+                        <div>
+                            <strong>พื้นที่บริการ:</strong><br>
+                            กรุงเทพฯ และปริมณฑล ภายในรัศมี 30 กม.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

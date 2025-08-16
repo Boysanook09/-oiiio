@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/electric-icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="จองคิวซ่อมเครื่องใช้ไฟฟ้า - T&K Electrical" />
+    <title>จองคิวออนไลน์ - T&K Electrical</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+    <link rel="stylesheet" href="/src/booking.css">
+  </head>
+  <body>
+    <div id="booking-app">
+      <!-- Header -->
+      <header class="booking-header">
+        <div class="container">
+          <div class="header-content">
+            <a href="/" class="logo">
+              <i class="fas fa-bolt"></i>
+              <span>T&K Electrical</span>
+            </a>
+            <h1>จองคิวซ่อมเครื่องใช้ไฟฟ้า</h1>
+            <p>บริการรวดเร็ว ปลอดภัย ราคาย่อมเยา</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Progress Steps -->
+      <section class="progress-section">
+        <div class="container">
+          <div class="progress-steps">
+            <div class="step active" data-step="1">
+              <div class="step-circle">
+                <i class="fas fa-info-circle"></i>
+              </div>
+              <span>ข้อมูลลูกค้า</span>
+            </div>
+            <div class="step" data-step="2">
+              <div class="step-circle">
+                <i class="fas fa-tools"></i>
+              </div>
+              <span>รายละเอียดงาน</span>
+            </div>
+            <div class="step" data-step="3">
+              <div class="step-circle">
+                <i class="fas fa-calendar-alt"></i>
+              </div>
+              <span>เลือกวันเวลา</span>
+            </div>
+            <div class="step" data-step="4">
+              <div class="step-circle">
+                <i class="fas fa-check"></i>
+              </div>
+              <span>ยืนยันการจอง</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking Form -->
+      <main class="booking-main">
+        <div class="container">
+          <form id="bookingForm" class="booking-form">
+            
+            <!-- Step 1: Customer Information -->
+            <div class="form-step active" data-step="1">
+              <div class="step-card">
+                <div class="card-header">
+                  <h2><i class="fas fa-user"></i> ข้อมูลลูกค้า</h2>
+                  <p>กรอกข้อมูลติดต่อของท่าน</p>
+                </div>
+                
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="customerName">ชื่อ-นามสกุล <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-user"></i>
+                      <input type="text" id="customerName" name="customerName" required placeholder="กรอกชื่อ-นามสกุล">
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="customerPhone">เบอร์โทรศัพท์ <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-phone"></i>
+                      <input type="tel" id="customerPhone" name="customerPhone" required placeholder="0xx-xxx-xxxx" maxlength="12">
+                    </div>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="customerEmail">อีเมล (ไม่บังคับ)</label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-envelope"></i>
+                      <input type="email" id="customerEmail" name="customerEmail" placeholder="example@email.com">
+                    </div>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="customerAddress">ที่อยู่ <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-map-marker-alt"></i>
+                      <textarea id="customerAddress" name="customerAddress" required placeholder="กรอกที่อยู่สำหรับเข้าไปซ่อม" rows="3"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn btn-primary next-step">
+                    ถัดไป <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Service Details -->
+            <div class="form-step" data-step="2">
+              <div class="step-card">
+                <div class="card-header">
+                  <h2><i class="fas fa-tools"></i> รายละเอียดงานซ่อม</h2>
+                  <p>ระบุอุปกรณ์และอาการเสีย</p>
+                </div>
+
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="deviceType">ประเภทเครื่องใช้ไฟฟ้า <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-plug"></i>
+                      <select id="deviceType" name="deviceType" required>
+                        <option value="">เลือกประเภทเครื่องใช้ไฟฟ้า</option>
+                        <option value="แอร์">เครื่องปรับอากาศ (แอร์)</option>
+                        <option value="ตู้เย็น">ตู้เย็น</option>
+                        <option value="เครื่องซักผ้า">เครื่องซักผ้า</option>
+                        <option value="พัดลม">พัดลม</option>
+                        <option value="ไมโครเวฟ">ไมโครเวฟ</option>
+                        <option value="หม้อหุงข้าว">หม้อหุงข้าว</option>
+                        <option value="เครื่องดูดฝุ่น">เครื่องดูดฝุ่น</option>
+                        <option value="เครื่องปั่นน้ำผลไม้">เครื่องปั่นน้ำผลไม้</option>
+                        <option value="เครื่องทำน้ำอุ่น">เครื่องทำน้ำอุ่น</option>
+                        <option value="อื่นๆ">อื่นๆ</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="deviceBrand">ยี่ห้อ/รุ่น</label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-tag"></i>
+                      <input type="text" id="deviceBrand" name="deviceBrand" placeholder="เช่น Samsung, LG, Panasonic">
+                    </div>
+                  </div>
+
+                  <div class="form-group full-width">
+                    <label for="problemDescription">อาการเสีย/ปัญหา <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                      <i class="fas fa-exclamation-triangle"></i>
+                      <textarea id="problemDescription" name="problemDescription" required placeholder="อธิบายอาการเสียของเครื่องใช้ไฟฟ้า" rows="4"></textarea>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="serviceType">ประเภทบริการ <span class="required">*</span></label>
+                    <div class="service-options">
+                      <label class="radio-option">
+                        <input type="radio" name="serviceType" value="นำมาส่งที่ร้าน" required>
+                        <span class="radio-custom"></span>
+                        <div class="option-content">
+                          <i class="fas fa-store"></i>
+                          <span>นำมาส่งที่ร้าน</span>
+                          <small>ประหยัดค่าบริการ</small>
+                        </div>
+                      </label>
+                      <label class="radio-option">
+                        <input type="radio" name="serviceType" value="เข้าไปซ่อมที่บ้าน" required>
+                        <span class="radio-custom"></span>
+                        <div class="option-content">
+                          <i class="fas fa-home"></i>
+                          <span>เข้าไปซ่อมที่บ้าน</span>
+                          <small>สะดวก รวดเร็ว</small>
+                        </div>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn btn-secondary prev-step">
+                    <i class="fas fa-arrow-left"></i> ย้อนกลับ
+                  </button>
+                  <button type="button" class="btn btn-primary next-step">
+                    ถัดไป <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Date & Time Selection -->
+            <div class="form-step" data-step="3">
+              <div class="step-card">
+                <div class="card-header">
+                  <h2><i class="fas fa-calendar-alt"></i> เลือกวันและเวลา</h2>
+                  <p>เลือกวันเวลาที่สะดวกสำหรับท่าน</p>
+                </div>
+
+                <div class="datetime-grid">
+                  <div class="date-section">
+                    <h3>เลือกวันที่ <span class="required">*</span></h3>
+                    <div class="date-picker" id="datePicker"></div>
+                  </div>
+
+                  <div class="time-section">
+                    <h3>เลือกช่วงเวลา <span class="required">*</span></h3>
+                    <div class="time-slots" id="timeSlots">
+                      <label class="time-slot">
+                        <input type="radio" name="timeSlot" value="09:00-12:00" required>
+                        <span class="slot-display">
+                          <i class="fas fa-sun"></i>
+                          <div>
+                            <strong>09:00 - 12:00</strong>
+                            <small>ช่วงเช้า</small>
+                          </div>
+                        </span>
+                      </label>
+                      <label class="time-slot">
+                        <input type="radio" name="timeSlot" value="13:00-17:00" required>
+                        <span class="slot-display">
+                          <i class="fas fa-sun"></i>
+                          <div>
+                            <strong>13:00 - 17:00</strong>
+                            <small>ช่วงบ่าย</small>
+                          </div>
+                        </span>
+                      </label>
+                      <label class="time-slot">
+                        <input type="radio" name="timeSlot" value="18:00-20:00" required>
+                        <span class="slot-display">
+                          <i class="fas fa-moon"></i>
+                          <div>
+                            <strong>18:00 - 20:00</strong>
+                            <small>ช่วงเย็น</small>
+                          </div>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="additionalNotes">หมายเหตุเพิ่มเติม</label>
+                  <div class="input-wrapper">
+                    <i class="fas fa-comment"></i>
+                    <textarea id="additionalNotes" name="additionalNotes" placeholder="ข้อมูลเพิ่มเติมที่ต้องการแจ้ง" rows="3"></textarea>
+                  </div>
+                </div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn btn-secondary prev-step">
+                    <i class="fas fa-arrow-left"></i> ย้อนกลับ
+                  </button>
+                  <button type="button" class="btn btn-primary next-step">
+                    ถัดไป <i class="fas fa-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4: Confirmation -->
+            <div class="form-step" data-step="4">
+              <div class="step-card">
+                <div class="card-header">
+                  <h2><i class="fas fa-check-circle"></i> ยืนยันการจอง</h2>
+                  <p>ตรวจสอบข้อมูลก่อนส่งคำขอจอง</p>
+                </div>
+
+                <div class="confirmation-summary" id="bookingSummary">
+                  <!-- Summary will be populated by JavaScript -->
+                </div>
+
+                <div class="terms-section">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="acceptTerms" name="acceptTerms" required>
+                    <span class="checkmark"></span>
+                    <span>ยอมรับ<a href="#" class="link">เงื่อนไขการให้บริการ</a>และ<a href="#" class="link">นโยบายความเป็นส่วนตัว</a></span>
+                  </label>
+                </div>
+
+                <div class="step-actions">
+                  <button type="button" class="btn btn-secondary prev-step">
+                    <i class="fas fa-arrow-left"></i> ย้อนกลับ
+                  </button>
+                  <button type="submit" class="btn btn-success submit-booking">
+                    <i class="fas fa-paper-plane"></i> ส่งคำขอจอง
+                  </button>
+                </div>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </main>
+
+      <!-- Success Modal -->
+      <div class="modal" id="successModal">
+        <div class="modal-content">
+          <div class="success-animation">
+            <i class="fas fa-check-circle"></i>
+          </div>
+          <h2>จองคิวสำเร็จ!</h2>
+          <p>เราได้รับคำขอจองของท่านแล้ว</p>
+          
+          <div class="booking-ticket" id="bookingTicket">
+            <!-- Ticket will be generated here -->
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn btn-primary" id="downloadTicket">
+              <i class="fas fa-download"></i> ดาวน์โหลดใบจอง
+            </button>
+            <button class="btn btn-secondary" id="shareTicket">
+              <i class="fas fa-share"></i> แชร์ใบจอง
+            </button>
+            <a href="/" class="btn btn-outline">กลับหน้าหลัก</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading Overlay -->
+      <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+          <i class="fas fa-cog fa-spin"></i>
+          <p>กำลังส่งคำขอจอง...</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/booking.js"></script>
+  </body>
+</html>

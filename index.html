@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/electric-icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="บริการซ่อมเครื่องใช้ไฟฟ้าครบวงจร มืออาชีพ ราคาย่อมเยา บริการถึงที่" />
+    <title>T&K Electrical Appliance Repair Center - one-stop service</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="src/style.css">
+  <link rel="stylesheet" href="src/animations.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- Header -->
+      <header class="header">
+        <nav class="navbar">
+          <div class="nav-container">
+            <a href="#home" class="nav-logo">
+              <i class="fas fa-bolt"></i>
+              <span>T&K Electrical</span>
+            </a>
+            
+            <div class="nav-center">
+              <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">หน้าหลัก</a></li>
+                <li><a href="#services" class="nav-link">บริการ</a></li>
+                <li><a href="#pricing" class="nav-link">ราคา</a></li>
+                <li><a href="#booking" class="nav-link">จองคิว</a></li>
+                <li><a href="#contact" class="nav-link">ติดต่อ</a></li>
+              </ul>
+            </div>
+            
+            <div class="nav-actions">
+              <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <i class="fas fa-moon"></i>
+                <i class="fas fa-sun"></i>
+              </button>
+              <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+              </div>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <!-- Hero Section -->
+      <section id="home" class="hero">
+        <div class="hero-background">
+          <div class="bg-gradient-1"></div>
+          <div class="bg-gradient-2"></div>
+          <div class="floating-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+          </div>
+        </div>
+        <div class="hero-container">
+          <div class="hero-content" data-aos="fade-right">
+            <h1 class="hero-title">
+              <span class="typing-animation">T&K Electrical Appliance Repair Center</span>
+              <br><span class="highlight glow-text">One-Stop Service</span>
+            </h1>
+            <p class="hero-description" data-aos="fade-up" data-aos-delay="300">
+              ซ่อมครบวงจร ตู้เย็น แอร์ เครื่องซักผ้า ไมโครเวฟ และอื่นๆ<br>
+              บริการถึงที่ ราคาย่อมเยา การันตีคุณภาพ 
+              <span class="emoji-bounce">🔧⚡</span>
+            </p>
+            <div class="hero-buttons">
+              <a href="#booking" class="btn btn-primary glass-btn" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-calendar-check"></i>
+                <span>จองคิวออนไลน์</span>
+                <div class="btn-glow"></div>
+              </a>
+              <a href="tel:0636718151" class="btn btn-secondary glass-btn" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-phone"></i>
+                <span>โทรเลย 063-671-8151</span>
+                <div class="btn-glow"></div>
+              </a>
+              <a href="https://lin.ee/iHVHaz9" class="btn btn-success glass-btn" target="_blank" rel="noopener" data-aos="fade-up" data-aos-delay="300">
+                <i class="fab fa-line"></i>
+                <span>แชท LINE</span>
+                <div class="btn-glow"></div>
+              </a>
+              <a href="tracking.html" class="btn btn-info glass-btn" data-aos="fade-up" data-aos-delay="400">
+                <i class="fas fa-search"></i>
+                <span>ติดตามสถานะ</span>
+                <div class="btn-glow"></div>
+              </a>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="hero-stats">
+              <div class="stat-card">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">ลูกค้าพอใจ</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">รับแจ้งเหตุ</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-number">90%</div>
+                <div class="stat-label">ซ่อมสำเร็จ</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="hero-image">
+            <div class="hero-graphic">
+              <i class="fas fa-tools"></i>
+            </div>
+            
+            <!-- Floating Icons -->
+            <div class="floating-icons">
+              <div class="floating-icon" style="--delay: 0s; --duration: 3s;">
+                <i class="fas fa-snowflake"></i>
+              </div>
+              <div class="floating-icon" style="--delay: 1s; --duration: 4s;">
+                <i class="fas fa-tshirt"></i>
+              </div>
+              <div class="floating-icon" style="--delay: 2s; --duration: 3.5s;">
+                <i class="fas fa-microwave"></i>
+              </div>
+              <div class="floating-icon" style="--delay: 0.5s; --duration: 4.5s;">
+                <i class="fas fa-tv"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+            <!-- Services Section -->
+      <section id="services" class="services" data-aos="fade-up">
+        <div class="container">
+          <div class="section-header" data-aos="zoom-in">
+            <h2 class="section-title">บริการของเรา</h2>
+            <p class="section-subtitle">ซ่อมเครื่องใช้ไฟฟ้าครบวงจร ด้วยทีมช่างผู้เชี่ยวชาญ</p>
+          </div>
+          <div class="services-grid">
+            <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="100">
+              <div class="service-icon">
+                <i class="fas fa-snowflake"></i>
+              </div>
+              <h3>ตู้เย็น & ฟรีเซอร์</h3>
+              <p>ซ่อมตู้เย็น ฟรีเซอร์ทุกยี่ห้อ เติมน้ำยา เปลี่ยนชิ้นส่วน รับประกันคุณภาพ</p>
+              <div class="service-price">เริ่มต้น ฿300</div>
+              <div class="service-features">
+                <span class="feature-tag">เติมน้ำยา</span>
+                <span class="feature-tag">เปลี่ยนคอมเพรสเซอร์</span>
+                <span class="feature-tag">ซ่อมระบบไฟ</span>
+              </div>
+            </div>
+            
+            <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="200">
+              <div class="service-icon">
+                <i class="fas fa-wind"></i>
+              </div>
+              <h3>เครื่องปรับอากาศ</h3>
+              <p>ซ่อมแอร์บ้าน แอร์รถยนต์ ล้างแอร์ เติมน้ำยา ซ่อมคอยล์ เช็คระบบไฟ</p>
+              <div class="service-price">เริ่มต้น ฿400</div>
+              <div class="service-features">
+                <span class="feature-tag">ล้างแอร์</span>
+                <span class="feature-tag">เติมน้ำยาแอร์</span>
+                <span class="feature-tag">ซ่อมคอยล์</span>
+              </div>
+            </div>
+
+            <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="300">
+              <div class="service-icon">
+                <i class="fas fa-tshirt"></i>
+              </div>
+              <h3>เครื่องซักผ้า</h3>
+              <p>ซ่อมเครื่องซักผ้าฝาบน ฝาหน้า ซ่อมมอเตอร์ ปั๊มน้ำ เซ็นเซอร์</p>
+              <div class="service-price">เริ่มต้น ฿250</div>
+              <div class="service-features">
+                <span class="feature-tag">ซ่อมมอเตอร์</span>
+                <span class="feature-tag">เปลี่ยนปั๊มน้ำ</span>
+                <span class="feature-tag">ปรับเซ็นเซอร์</span>
+              </div>
+            </div>
+
+            <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="400">
+              <div class="service-icon">
+                <i class="fas fa-microchip"></i>
+              </div>
+              <h3>ไมโครเวฟ</h3>
+              <p>ซ่อมไมโครเวฟทุกยี่ห้อ เปลี่ยนชิ้นส่วน ซ่อมระบบไฟ ปรับแต่ง</p>
+              <div class="service-price">เริ่มต้น ฿200</div>
+              <div class="service-features">
+                <span class="feature-tag">ซ่อมระบบไฟ</span>
+                <span class="feature-tag">เปลี่ยนแม่เหล็ก</span>
+                <span class="feature-tag">ปรับความร้อน</span>
+              </div>
+            </div>
+
+            <div class="service-card glass-card" data-aos="fade-up" data-aos-delay="500">
+              <div class="service-icon">
+                <i class="fas fa-tv"></i>
+              </div>
+              <h3>เครื่องใช้ไฟฟ้าอื่นๆ</h3>
+              <p>ทีวี พัดลม เตาไฟฟ้า หม้อหุงข้าว เครื่องปั่น และอื่นๆ อีกมากมาย</p>
+              <div class="service-price">เริ่มต้น ฿150</div>
+              <div class="service-features">
+                <span class="feature-tag">ทีวี LCD/LED</span>
+                <span class="feature-tag">พัดลม</span>
+                <span class="feature-tag">เครื่องครัว</span>
+              </div>
+            </div>
+
+            <div class="service-card glass-card featured" data-aos="fade-up" data-aos-delay="600">
+              <div class="service-icon">
+                <i class="fas fa-tools"></i>
+              </div>
+              <h3>บริการเช็คทั่วไป</h3>
+              <p>เช็คเครื่องใช้ไฟฟ้าทั่วไป วินิจฉัยปัญหา ให้คำปรึกษา ฟรี!</p>
+              <div class="service-price">ฟรี</div>
+              <div class="service-features">
+                <span class="feature-tag">เช็คฟรี</span>
+                <span class="feature-tag">วินิจฉัยปัญหา</span>
+                <span class="feature-tag">ให้คำปรึกษา</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Section -->
+      <section id="pricing" class="pricing" data-aos="fade-up">
+        <div class="container">
+          <div class="section-header" data-aos="zoom-in">
+            <h2 class="section-title">ราคาบริการ</h2>
+            <p class="section-subtitle">ราคาโปร่งใส ไม่มีค่าใช้จ่ายแอบแฝง</p>
+          </div>
+          <div class="pricing-grid">
+            <div class="pricing-card glass-card" data-aos="fade-up" data-aos-delay="100">
+              <div class="pricing-header">
+                <h3>ตรวจเช็คเบื้องต้น</h3>
+                <div class="price">
+                  <span class="currency">฿</span>
+                  <span class="amount">200</span>
+                </div>
+              </div>
+              <ul class="pricing-features">
+                <li><i class="fas fa-check"></i> ตรวจสอบปัญหา</li>
+                <li><i class="fas fa-check"></i> วินิจฉัยสาเหตุ</li>
+                <li><i class="fas fa-check"></i> ประเมินราคาซ่อม</li>
+                <li><i class="fas fa-check"></i> ให้คำปรึกษา</li>
+              </ul>
+              <p class="pricing-note">*หักจากค่าซ่อมหากใช้บริการ</p>
+            </div>
+            
+            <div class="pricing-card featured">
+              <div class="pricing-badge">แนะนำ</div>
+              <div class="pricing-header">
+                <h3>ซ่อมทั่วไป</h3>
+                <div class="price">
+                  <span class="currency">฿</span>
+                  <span class="amount">500</span>
+                  <span class="period">ขึ้นไป</span>
+                </div>
+              </div>
+              <ul class="pricing-features">
+                <li><i class="fas fa-check"></i> ซ่อมปัญหาทั่วไป</li>
+                <li><i class="fas fa-check"></i> รวมค่าแรง</li>
+                <li><i class="fas fa-check"></i> การันตี 30 วัน</li>
+                <li><i class="fas fa-check"></i> บริการถึงที่</li>
+              </ul>
+              <p class="pricing-note">*ไม่รวมค่าอะไหล่</p>
+            </div>
+            
+            <div class="pricing-card">
+              <div class="pricing-header">
+                <h3>ซ่อมเฉพาะทาง</h3>
+                <div class="price">
+                  <span class="currency">฿</span>
+                  <span class="amount">1,500</span>
+                  <span class="period">ขึ้นไป</span>
+                </div>
+              </div>
+              <ul class="pricing-features">
+                <li><i class="fas fa-check"></i> ซ่อมระบบซับซ้อน</li>
+                <li><i class="fas fa-check"></i> เปลี่ยนชิ้นส่วนสำคัญ</li>
+                <li><i class="fas fa-check"></i> การันตี 90 วัน</li>
+                <li><i class="fas fa-check"></i> ติดตามหลังการซ่อม</li>
+              </ul>
+              <p class="pricing-note">*รวมค่าอะไหล่บางรายการ</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking Section -->
+      <section id="booking" class="booking">
+        <div class="container">
+          <h2 class="section-title">จองคิวออนไลน์</h2>
+          <p class="section-subtitle">จองคิวก่อน ซ่อมเสร็จค่อยจ่าย - ไม่มีค่าใช้จ่ายล่วงหน้า</p>
+          
+          <!-- Service Workflow -->
+          <div class="service-workflow" data-aos="fade-up">
+            <div class="workflow-steps">
+              <div class="workflow-step">
+                <div class="step-icon"><i class="fas fa-calendar-plus"></i></div>
+                <h4>1. จองคิวฟรี</h4>
+                <p>จองคิวไว้ก่อน ไม่ต้องจ่ายเงินล่วงหน้า</p>
+              </div>
+              <div class="workflow-step">
+                <div class="step-icon"><i class="fas fa-tools"></i></div>
+                <h4>2. ซ่อมและแจ้งราคา</h4>
+                <p>ช่างตรวจสอบและแจ้งค่าอะไหล่ที่ต้องใช้</p>
+              </div>
+              <div class="workflow-step">
+                <div class="step-icon"><i class="fas fa-credit-card"></i></div>
+                <h4>3. ซ่อมเสร็จค่อยจ่าย</h4>
+                <p>ชำระเงินหลังซ่อมเสร็จเรียบร้อยแล้ว</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="booking-container">
+            <form class="booking-form" id="bookingForm">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="customerName">ชื่อ-นามสกุล *</label>
+                  <input type="text" id="customerName" name="customerName" required>
+                </div>
+                <div class="form-group">
+                  <label for="customerPhone">เบอร์โทรศัพท์ *</label>
+                  <input type="tel" id="customerPhone" name="customerPhone" required>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="serviceType">ประเภทบริการ *</label>
+                  <select id="serviceType" name="serviceType" required>
+                    <option value="">เลือกประเภทบริการ</option>
+                    <option value="fridge">ตู้เย็น</option>
+                    <option value="ac">เครื่องปรับอากาศ</option>
+                    <option value="washing">เครื่องซักผ้า</option>
+                    <option value="microwave">ไมโครเวฟ</option>
+                    <option value="tv">ทีวี</option>
+                    <option value="other">อื่นๆ</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="preferredDate">วันที่ต้องการ *</label>
+                  <input type="date" id="preferredDate" name="preferredDate" required>
+                </div>
+              </div>
+              
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="preferredTime">เวลาที่ต้องการ *</label>
+                  <select id="preferredTime" name="preferredTime" required>
+                    <option value="">เลือกเวลา</option>
+                    <option value="09:00">09:00 - 12:00</option>
+                    <option value="13:00">13:00 - 16:00</option>
+                    <option value="16:00">16:00 - 19:00</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="urgency">ความเร่งด่วน</label>
+                  <select id="urgency" name="urgency">
+                    <option value="normal">ปกติ</option>
+                    <option value="urgent">เร่งด่วน</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="address">ที่อยู่สำหรับให้บริการ *</label>
+                <textarea id="address" name="address" rows="3" required placeholder="กรุณาระบุที่อยู่ที่ชัดเจน พร้อมจุดสังเกต"></textarea>
+              </div>
+              
+              <div class="form-group">
+                <label for="problemDescription">อธิบายปัญหา</label>
+                <textarea id="problemDescription" name="problemDescription" rows="3" placeholder="อธิบายอาการเสียหรือปัญหาที่พบ (ระบุยี่ห้อ รุ่น หากทราบ)"></textarea>
+              </div>
+
+              <!-- Payment Method Selection -->
+              <div class="form-group">
+                <label for="paymentMethod">วิธีการชำระเงิน (หลังซ่อมเสร็จ)</label>
+                <select id="paymentMethod" name="paymentMethod">
+                  <option value="cash">เงินสด</option>
+                  <option value="transfer">โอนเงิน</option>
+                  <option value="promptpay">PromptPay</option>
+                  <option value="credit">บัตรเครดิต</option>
+                </select>
+              </div>
+
+              <!-- Cost Agreement -->
+              <div class="cost-agreement">
+                <div class="agreement-header">
+                  <h4><i class="fas fa-handshake"></i> ข้อตกลงเรื่องค่าใช้จ่าย</h4>
+                </div>
+                <div class="agreement-content">
+                  <label class="checkbox-container">
+                    <input type="checkbox" id="agreeInspection" required>
+                    <span class="checkmark"></span>
+                    ยอมรับค่าตรวจสอบ 200 บาท (หักออกจากค่าซ่อมหากซ่อม)
+                  </label>
+                  <label class="checkbox-container">
+                    <input type="checkbox" id="agreeQuote" required>
+                    <span class="checkmark"></span>
+                    ช่างจะแจ้งราคาอะไหล่และค่าแรงก่อนเริ่มซ่อม
+                  </label>
+                  <label class="checkbox-container">
+                    <input type="checkbox" id="agreeCancel" required>
+                    <span class="checkmark"></span>
+                    หากไม่ซ่อมต้องชำระค่าตรวจสอบ 200 บาท
+                  </label>
+                </div>
+              </div>
+              
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary btn-large">
+                  <i class="fas fa-calendar-check"></i>
+                  จองคิวฟรี (ไม่เสียค่าใช้จ่าย)
+                </button>
+                <p class="form-note">
+                  <i class="fas fa-info-circle"></i> 
+                  เราจะติดต่อกลับเพื่อยืนยันการนัดหมายภายใน 30 นาที<br>
+                  ไม่มีค่าใช้จ่ายใดๆ จนกว่าจะซ่อมเสร็จ
+                </p>
+              </div>
+            </form>
+            
+            <div class="booking-info">
+              <div class="info-card">
+                <div class="info-icon">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <h4>เวลาทำการ</h4>
+                <p>จันทร์ - เสาร์: 09:00 - 19:00<br>อาทิตย์: 10:00 - 17:00</p>
+              </div>
+              
+              <div class="info-card">
+                <div class="info-icon">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h4>พื้นที่ให้บริการ</h4>
+                <p>สุรินทร์ และพื้นที่ใกล้เคียง<br>รัศมี 30 กิโลเมตร</p>
+              </div>
+              
+              <div class="info-card">
+                <div class="info-icon">
+                  <i class="fas fa-shield-alt"></i>
+                </div>
+                <h4>การรับประกัน</h4>
+                <p>การันตีงานซ่อม 30-90 วัน<br>ตามประเภทการซ่อม</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <!-- Contact Section -->
+      <section id="contact" class="contact" data-aos="fade-up">
+        <div class="container">
+          <div class="section-header" data-aos="zoom-in">
+            <h2 class="section-title">ติดต่อเรา</h2>
+            <p class="section-subtitle">พร้อมให้บริการและตอบทุกคำถาม</p>
+          </div>
+          
+          <div class="contact-container">
+            <div class="contact-info">
+              <div class="contact-item glass-card" data-aos="slide-right" data-aos-delay="100">
+                <div class="contact-icon">
+                  <i class="fas fa-phone"></i>
+                </div>
+                <div class="contact-details">
+                  <h4>โทรศัพท์</h4>
+                  <p><a href="tel:0636718151">063-671-8151</a><br>หลักสำรอง</p>
+                </div>
+              </div>
+              
+              <div class="contact-item glass-card" data-aos="slide-right" data-aos-delay="200">
+                <div class="contact-icon">
+                  <i class="fas fa-envelope"></i>
+                </div>
+                <div class="contact-details">
+                  <h4>อีเมล</h4>
+                  <p><a href="mailto:boysanook7890@gmail.com">boysanook7890@gmail.com</a><br>ติดต่อทั่วไป</p>
+                </div>
+              </div>
+              
+              <div class="contact-item glass-card" data-aos="slide-right" data-aos-delay="300">
+                <div class="contact-icon">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="contact-details">
+                  <h4>ที่อยู่</h4>
+                  <p>917 หมู่ที่ 20 ตำบลในเมือง<br>อำเภอเมืองสุรินทร์<br>สุรินทร์ 32000</p>
+                </div>
+              </div>
+              
+              <div class="contact-item glass-card" data-aos="slide-right" data-aos-delay="400">
+                <div class="contact-icon">
+                  <i class="fab fa-line"></i>
+                </div>
+                <div class="contact-details">
+                  <h4>Line ID</h4>
+                  <p><a href="https://lin.ee/iHVHaz9" target="_blank" rel="noopener">169999w</a><br>สำหรับปรึกษาด่วน</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="contact-map" data-aos="fade-left" data-aos-delay="500">
+              <div class="map-placeholder glass-card">
+                <i class="fas fa-map"></i>
+                <p>แผนที่ตำแหน่งร้าน</p>
+                <small>กรุณาคลิกเพื่อดูแผนที่</small>
+                <a href="https://www.google.com/maps/place/%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B8%8B%E0%B9%88%E0%B8%AD%E0%B8%A1%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B9%84%E0%B8%9F%E0%B8%9F%E0%B9%89%E0%B8%B2%E0%B8%97%E0%B8%B8%E0%B8%81%E0%B8%8A%E0%B8%99%E0%B8%B4%E0%B8%94+T%26K+Electrical+Appliance+Repair+Center,+one-stop+service/@14.8633532,103.4835858,17z" target="_blank" rel="noopener" class="btn btn-primary">
+                  <i class="fas fa-external-link-alt"></i> เปิดแผนที่
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container">
+          <div class="footer-content">
+            <div class="footer-section">
+              <div class="footer-logo">
+                <i class="fas fa-bolt"></i>
+                <span>T&K Electrical</span>
+              </div>
+              <p>บริการซ่อมเครื่องใช้ไฟฟ้าครบวงจร<br>ด้วยทีมช่างมืออาชีพ การันตีคุณภาพ</p>
+              <div class="social-links">
+                <a href="https://www.facebook.com/share/1Z8F2tFaXN/" title="Facebook Page" target="_blank" rel="noopener"><i class="fab fa-facebook"></i></a>
+                <a href="https://lin.ee/iHVHaz9" title="LINE Chat" target="_blank" rel="noopener"><i class="fab fa-line"></i></a>
+                <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+            
+            <div class="footer-section">
+              <h4>บริการของเรา</h4>
+              <ul>
+                <li><a href="#services">ซ่อมตู้เย็น แอร์</a></li>
+                <li><a href="#services">ซ่อมเครื่องซักผ้า</a></li>
+                <li><a href="#services">ซ่อมเครื่องครัว</a></li>
+                <li><a href="#services">ซ่อมอิเล็กทรอนิกส์</a></li>
+              </ul>
+            </div>
+            
+            <div class="footer-section">
+              <h4>ข้อมูลติดต่อ</h4>
+              <ul>
+                <li><i class="fas fa-phone"></i> 063-671-8151</li>
+                <li><i class="fas fa-envelope"></i> boysanook7890@gmail.com</li>
+                <li><i class="fas fa-clock"></i> จ-ส: 09:00-19:00</li>
+                <li><i class="fas fa-map-marker-alt"></i> สุรินทร์ และพื้นที่ใกล้เคียง</li>
+              </ul>
+            </div>
+            
+            <div class="footer-section">
+              <h4>ข้อมูลเพิ่มเติม</h4>
+              <ul>
+                <li><a href="#pricing">ราคาบริการ</a></li>
+                <li><a href="#booking">จองคิวออนไลน์</a></li>
+                <li><a href="payment.html">ชำระเงินออนไลน์</a></li>
+                <li><a href="tracking.html">ติดตามสถานะ</a></li>
+                <li><a href="/login.html">ระบบบริหารงาน</a></li>
+                <li><a href="#">นโยบายความเป็นส่วนตัว</a></li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="footer-bottom">
+            <p>&copy; 2024 T&K Electrical Appliance Repair Center. สงวนลิขสิทธิ์.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="src/enhanced-booking.js"></script>
+    <script>
+      // Initialize AOS (Animate On Scroll)
+      AOS.init({
+        duration: 800,
+        offset: 100,
+        once: true,
+        easing: 'ease-out-cubic'
+      });
+
+      // Add modern interaction effects
+      document.addEventListener('DOMContentLoaded', function() {
+        // Add glow effect to buttons
+        const buttons = document.querySelectorAll('.btn, .glass-btn');
+        buttons.forEach(btn => {
+          btn.classList.add('glow-on-hover', 'morph-btn');
+        });
+
+        // Add hover lift to cards
+        const cards = document.querySelectorAll('.glass-card, .service-card, .feature-card');
+        cards.forEach(card => {
+          card.classList.add('hover-lift');
+        });
+
+        // Add ripple effect to clickable elements
+        const clickables = document.querySelectorAll('.btn, .nav-link, .contact-item');
+        clickables.forEach(el => {
+          el.classList.add('ripple');
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+              target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+              });
+            }
+          });
+        });
+
+        // Add typing animation to hero title
+        const heroTitle = document.querySelector('.typing-animation');
+        if (heroTitle) {
+          setTimeout(() => {
+            heroTitle.style.borderRight = 'none';
+          }, 5000);
+        }
+
+        // Modern loading states for buttons
+        const actionButtons = document.querySelectorAll('[data-action]');
+        actionButtons.forEach(btn => {
+          btn.addEventListener('click', function() {
+            if (!this.classList.contains('loading')) {
+              this.classList.add('loading');
+              this.innerHTML = '<span class="loading-spinner"></span> กำลังประมวลผล...';
+              
+              setTimeout(() => {
+                this.classList.remove('loading');
+                this.classList.add('btn-success-animate', 'success');
+                this.innerHTML = '<i class="fas fa-check"></i> สำเร็จ!';
+                
+                setTimeout(() => {
+                  this.classList.remove('btn-success-animate', 'success');
+                  this.innerHTML = this.getAttribute('data-original-text') || 'ดำเนินการ';
+                }, 2000);
+              }, 1500);
+            }
+          });
+        });
+
+        // Add parallax effect to background elements
+        window.addEventListener('scroll', () => {
+          const scrolled = window.pageYOffset;
+          const rate = scrolled * -0.5;
+          const particles = document.querySelectorAll('.particle');
+          particles.forEach((particle, index) => {
+            const speed = (index + 1) * 0.1;
+            particle.style.transform = `translateY(${rate * speed}px)`;
+          });
+        });
+
+        // Performance optimization: Use will-change for animated elements
+        const animatedElements = document.querySelectorAll('[data-aos], .particle, .floating-particles');
+        animatedElements.forEach(el => {
+          el.classList.add('will-change', 'hardware-accelerated');
+        });
+      });
+    </script>
+  </body>
+</html>

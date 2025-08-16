@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile Test - ซ่อมเครื่องใช้ไฟฟ้า</title>
+    <link rel="stylesheet" href="src/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .test-info {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-info">
+        <div>Width: <span id="width"></span>px</div>
+        <div>Height: <span id="height"></span>px</div>
+        <div>Breakpoint: <span id="breakpoint"></span></div>
+    </div>
+
+    <!-- Header Test -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <div class="nav-logo">⚡ ซ่อมเครื่องใช้ไฟฟ้า</div>
+            </div>
+            <button class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="nav" id="nav">
+                <a href="#home" class="nav-link">หน้าแรก</a>
+                <a href="#services" class="nav-link">บริการ</a>
+                <a href="#pricing" class="nav-link">ราคา</a>
+                <a href="#contact" class="nav-link">ติดต่อ</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section Test -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">ซ่อมเครื่องใช้ไฟฟ้าครบวงจร</h1>
+                <p class="hero-subtitle">บริการซ่อมแซมเครื่องใช้ไฟฟ้าทุกชนิด ด้วยทีมช่างมืออาชีพ รับประกันคุณภาพ</p>
+                
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">จองคิวซ่อม</button>
+                    <button class="btn btn-info">ติดตามสถานะ</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Cards Test -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">บริการของเรา</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tv"></i>
+                    </div>
+                    <h3>ซ่อมทีวี</h3>
+                    <p>ซ่อมทีวีทุกยี่ห้อ LED, LCD, OLED ไม่เปิด ภาพไม่ขึ้น เสียงไม่ออก</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-snowflake"></i>
+                    </div>
+                    <h3>ซ่อมแอร์</h3>
+                    <p>ซ่อมเครื่องปรับอากาศ ไม่เย็น มีเสียงดัง น้ำหยด ล้างแอร์</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-blender"></i>
+                    </div>
+                    <h3>ซ่อมเครื่องใช้ไฟฟ้า</h3>
+                    <p>ตู้เย็น เครื่องซักผ้า ไมโครเวฟ หม้อหุงข้าว เครื่องปั่น</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Test -->
+    <section class="booking-section">
+        <div class="container">
+            <h2 class="section-title">จองคิวซ่อม</h2>
+            <form class="booking-form">
+                <div class="form-group">
+                    <label for="customerName">ชื่อ-นามสกุล</label>
+                    <input type="text" id="customerName" name="customerName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customerPhone">เบอร์โทรศัพท์</label>
+                    <input type="tel" id="customerPhone" name="customerPhone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="deviceType">ประเภทเครื่องใช้ไฟฟ้า</label>
+                    <select id="deviceType" name="deviceType" required>
+                        <option value="">เลือกประเภท</option>
+                        <option value="tv">ทีวี</option>
+                        <option value="ac">เครื่องปรับอากาศ</option>
+                        <option value="fridge">ตู้เย็น</option>
+                        <option value="washing">เครื่องซักผ้า</option>
+                        <option value="other">อื่นๆ</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="problem">อาการเสีย</label>
+                    <textarea id="problem" name="problem" rows="3" placeholder="อธิบายอาการเสียที่เกิดขึ้น"></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full">ส่งการจอง</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        // Mobile test script
+        function updateInfo() {
+            const width = window.innerWidth;
+            const height = window.innerHeight;
+            let breakpoint = 'Desktop';
+            
+            if (width <= 375) breakpoint = 'Mobile Small';
+            else if (width <= 480) breakpoint = 'Mobile';
+            else if (width <= 768) breakpoint = 'Tablet';
+            else if (width <= 1024) breakpoint = 'Laptop';
+            
+            document.getElementById('width').textContent = width;
+            document.getElementById('height').textContent = height;
+            document.getElementById('breakpoint').textContent = breakpoint;
+        }
+        
+        // Hamburger menu functionality
+        const hamburger = document.getElementById('hamburger');
+        const nav = document.getElementById('nav');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            nav.classList.toggle('active');
+        });
+        
+        updateInfo();
+        window.addEventListener('resize', updateInfo);
+    </script>
+</body>
+</html>

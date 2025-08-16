@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ชำระเงิน - T&K Electrical Repair</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="src/payment.css">
+</head>
+<body>
+    <div class="payment-container">
+        <header class="payment-header">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                กลับหน้าหลัก
+            </a>
+            <h1>ชำระเงินออนไลน์</h1>
+            <p>ปลอดภัย รวดเร็ว สะดวก</p>
+        </header>
+
+        <div class="payment-content">
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h2><i class="fas fa-receipt"></i> สรุปรายการ</h2>
+                <div class="order-item">
+                    <div class="item-info">
+                        <h3 id="serviceDescription">บริการซ่อมตู้เย็น</h3>
+                        <p id="serviceDetails">ตรวจเช็คและซ่อมระบบความเย็น</p>
+                        <small id="bookingId">รหัสจอง: #BK20240816001</small>
+                    </div>
+                    <div class="item-price">
+                        <span id="servicePrice">฿800</span>
+                    </div>
+                </div>
+                
+                <div class="pricing-breakdown">
+                    <div class="price-item">
+                        <span>ค่าบริการ</span>
+                        <span id="basePrice">฿500</span>
+                    </div>
+                    <div class="price-item">
+                        <span>ค่าตรวจเช็ค</span>
+                        <span id="inspectionFee">฿200</span>
+                    </div>
+                    <div class="price-item">
+                        <span>ค่าเดินทาง</span>
+                        <span id="travelFee">฿100</span>
+                    </div>
+                    <div class="price-item total">
+                        <span>รวมทั้งสิ้น</span>
+                        <span id="totalAmount">฿800</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="payment-methods">
+                <h2><i class="fas fa-credit-card"></i> เลือกวิธีการชำระเงิน</h2>
+                
+                <div class="payment-options">
+                    <div class="payment-option" data-method="promptpay">
+                        <div class="option-header">
+                            <i class="fas fa-qrcode"></i>
+                            <span>PromptPay QR Code</span>
+                            <div class="recommended">แนะนำ</div>
+                        </div>
+                        <p>สแกน QR Code ผ่านแอปธนาคาร</p>
+                    </div>
+
+                    <div class="payment-option" data-method="transfer">
+                        <div class="option-header">
+                            <i class="fas fa-university"></i>
+                            <span>โอนเงินผ่านธนาคาร</span>
+                        </div>
+                        <p>โอนเงินผ่านแอปธนาคารหรือ ATM</p>
+                    </div>
+
+                    <div class="payment-option" data-method="cash">
+                        <div class="option-header">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>เงินสด</span>
+                        </div>
+                        <p>ชำระเงินสดเมื่อช่างมาให้บริการ</p>
+                    </div>
+
+                    <div class="payment-option" data-method="card">
+                        <div class="option-header">
+                            <i class="fas fa-credit-card"></i>
+                            <span>บัตรเครดิต/เดบิต</span>
+                        </div>
+                        <p>ชำระผ่านบัตรเครดิตหรือเดบิต</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Details -->
+            <div class="payment-details" id="paymentDetails" style="display: none;">
+                <!-- PromptPay -->
+                <div class="payment-form promptpay-form" id="promptpayForm">
+                    <h3><i class="fas fa-qrcode"></i> ชำระผ่าน PromptPay</h3>
+                    <div class="qr-container">
+                        <div class="qr-code">
+                            <canvas id="qrCanvas"></canvas>
+                        </div>
+                        <div class="qr-info">
+                            <p><strong>PromptPay ID:</strong> 063-671-8151</p>
+                            <p><strong>ชื่อบัญชี:</strong> นาย ทวีศักดิ์ กำลังดี</p>
+                            <p><strong>จำนวนเงิน:</strong> <span id="qrAmount">฿800</span></p>
+                        </div>
+                    </div>
+                    <div class="qr-instructions">
+                        <h4>วิธีการชำระเงิน:</h4>
+                        <ol>
+                            <li>เปิดแอปธนาคารของคุณ</li>
+                            <li>เลือกเมนู "สแกน QR Code"</li>
+                            <li>สแกน QR Code ด้านบน</li>
+                            <li>ตรวจสอบจำนวนเงินและชำระเงิน</li>
+                            <li>อัปโหลดหลักฐานการโอนเงิน</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- Bank Transfer -->
+                <div class="payment-form transfer-form" id="transferForm">
+                    <h3><i class="fas fa-university"></i> โอนเงินผ่านธนาคาร</h3>
+                    <div class="bank-details">
+                        <div class="bank-option">
+                            <img src="https://via.placeholder.com/60x30/1ba5e0/white?text=KTB" alt="กรุงไทย">
+                            <div class="bank-info">
+                                <h4>ธนาคารกรุงไทย</h4>
+                                <p><strong>เลขที่บัญชี:</strong> 662-944-2520</p>
+                                <p><strong>ชื่อบัญชี:</strong> นาย ทวีศักดิ์ กำลังดี</p>
+                                <p><strong>ประเภทบัญชี:</strong> ออมทรัพย์</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cash Payment -->
+                <div class="payment-form cash-form" id="cashForm">
+                    <h3><i class="fas fa-money-bill-wave"></i> ชำระเงินสด</h3>
+                    <div class="cash-info">
+                        <div class="cash-note">
+                            <i class="fas fa-info-circle"></i>
+                            <p>คุณสามารถชำระเงินสดได้เมื่อช่างมาให้บริการที่หน้างาน โปรดเตรียมเงินทอนให้เหมาะสม</p>
+                        </div>
+                        <div class="cash-benefits">
+                            <h4>ข้อดีของการชำระเงินสด:</h4>
+                            <ul>
+                                <li>ไม่มีค่าธรรมเนียม</li>
+                                <li>ชำระหลังได้รับบริการ</li>
+                                <li>สามารถต่อรองราคาได้</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Credit Card -->
+                <div class="payment-form card-form" id="cardForm">
+                    <h3><i class="fas fa-credit-card"></i> ชำระด้วยบัตร</h3>
+                    <div class="card-input">
+                        <div class="form-group">
+                            <label>หมายเลขบัตร</label>
+                            <input type="text" placeholder="1234 5678 9012 3456" maxlength="19">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>วันหมดอายุ</label>
+                                <input type="text" placeholder="MM/YY" maxlength="5">
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>ชื่อบนบัตร</label>
+                            <input type="text" placeholder="CARDHOLDER NAME">
+                        </div>
+                        <div class="card-brands">
+                            <img src="https://via.placeholder.com/40x25/1a1f71/white?text=VISA" alt="Visa">
+                            <img src="https://via.placeholder.com/40x25/eb001b/white?text=MC" alt="Mastercard">
+                            <img src="https://via.placeholder.com/40x25/006fcf/white?text=JCB" alt="JCB">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Receipt -->
+            <div class="upload-section" id="uploadSection" style="display: none;">
+                <h3><i class="fas fa-upload"></i> อัปโหลดหลักฐานการชำระเงิน</h3>
+                <div class="upload-area">
+                    <div class="upload-zone" id="uploadZone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>คลิกหรือลากไฟล์มาวางที่นี่</p>
+                        <small>รองรับไฟล์ JPG, PNG, PDF ขนาดไม่เกิน 5MB</small>
+                        <input type="file" id="receiptFile" accept="image/*,.pdf" hidden>
+                    </div>
+                    <div class="upload-preview" id="uploadPreview"></div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="payment-actions">
+                <button class="btn btn-secondary" onclick="history.back()">
+                    <i class="fas fa-arrow-left"></i>
+                    ย้อนกลับ
+                </button>
+                <button class="btn btn-primary" id="confirmPayment">
+                    <i class="fas fa-check-circle"></i>
+                    ยืนยันการชำระเงิน
+                </button>
+            </div>
+        </div>
+
+        <!-- Payment Status Modal -->
+        <div class="modal" id="paymentModal">
+            <div class="modal-content">
+                <div class="payment-status">
+                    <div class="status-icon success">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>ชำระเงินสำเร็จ!</h2>
+                    <p>เราได้รับการชำระเงินของคุณแล้ว</p>
+                    <div class="transaction-details">
+                        <p><strong>รหัสธุรกรรม:</strong> <span id="transactionId">TXN20240816001</span></p>
+                        <p><strong>จำนวนเงิน:</strong> <span id="paidAmount">฿800</span></p>
+                        <p><strong>เวลาชำระเงิน:</strong> <span id="paymentTime">16 ส.ค. 2567 14:30</span></p>
+                    </div>
+                    <div class="next-steps">
+                        <h4>ขั้นตอนต่อไป:</h4>
+                        <ul>
+                            <li>เราจะติดต่อกลับภายใน 30 นาที</li>
+                            <li>ช่างจะไปให้บริการตามเวลาที่นัดหมาย</li>
+                            <li>คุณสามารถติดตามสถานะได้ที่เมนู "ติดตามงาน"</li>
+                        </ul>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary" onclick="window.location.href='tracking.html'">
+                            <i class="fas fa-search"></i>
+                            ติดตามสถานะ
+                        </button>
+                        <button class="btn btn-secondary" onclick="window.location.href='index.html'">
+                            <i class="fas fa-home"></i>
+                            กลับหน้าหลัก
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="src/payment.js"></script>
+</body>
+</html>

@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/electric-icon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ระบบบริหารจัดการงานซ่อมเครื่องใช้ไฟฟ้า" />
+    <title>ระบบบริหารงาน - T&K Electrical</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <link rel="stylesheet" href="src/animations.css">
+    <link rel="stylesheet" href="src/admin.css">
+    <link rel="stylesheet" href="src/modern-admin.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Authentication Check -->
+    <script>
+      // Check authentication before loading the page
+      function checkAuth() {
+        const sessionKey = 'tkelectrical_admin_session';
+        const sessionData = localStorage.getItem(sessionKey) || sessionStorage.getItem(sessionKey);
+        
+        if (!sessionData) {
+          window.location.href = '/login.html';
+          return;
+        }
+        
+        try {
+          const session = JSON.parse(sessionData);
+          const loginTime = new Date(session.loginTime);
+          const now = new Date();
+          const maxAge = session.remember ? 24 * 60 * 60 * 1000 : 2 * 60 * 60 * 1000;
+          
+          if (now - loginTime >= maxAge) {
+            localStorage.removeItem(sessionKey);
+            sessionStorage.removeItem(sessionKey);
+            window.location.href = '/login.html';
+          }
+        } catch (error) {
+          console.error('Session validation error:', error);
+          localStorage.removeItem(sessionKey);
+          sessionStorage.removeItem(sessionKey);
+          window.location.href = '/login.html';
+        }
+      }
+      
+      checkAuth();
+    </script>
+  </head>
+  <body>
+    <div id="admin-app">
+      <!-- Modern Loading Screen -->
+      <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+          <div class="loading-logo">
+            <i class="fas fa-bolt"></i>
+            <span>T&K Electrical</span>
+          </div>
+          <div class="loading-spinner modern-spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring"></div>
+          </div>
+          <div class="loading-text">กำลังโหลดระบบบริหารงาน...</div>
+        </div>
+      </div>
+
+      <!-- Enhanced Header -->
+      <header class="admin-header glass-morphism" data-aos="fade-down">
+        <div class="admin-nav">
+          <div class="nav-left">
+            <a href="/" class="logo modern-logo">
+              <div class="logo-icon">
+                <i class="fas fa-bolt"></i>
+              </div>
+              <div class="logo-text">
+                <span class="brand-name">T&K Electrical</span>
+                <span class="tagline">Smart Management</span>
+              </div>
+            </a>
+            <div class="admin-badge modern-badge">
+              <i class="fas fa-crown"></i>
+              <span>ระบบบริหารงาน</span>
+            </div>
+          </div>
+          
+          <div class="nav-center">
+            <div class="search-box modern-search" data-aos="zoom-in" data-aos-delay="200">
+              <i class="fas fa-search"></i>
+              <input type="text" id="searchJobs" placeholder="ค้นหางาน... (เลขงาน, ชื่อ, เบอร์, อุปกรณ์, อาการ)">
+              <div class="search-suggestions" id="searchSuggestions"></div>
+            </div>
+          </div>
+          
+          <div class="nav-right">
+            <div class="quick-actions" data-aos="fade-left" data-aos-delay="300">
+              <button class="quick-action-btn" id="notificationsBtn" title="การแจ้งเตือน">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+              </button>
+              <button class="quick-action-btn" id="analyticsBtn" title="Analytics">
+                <i class="fas fa-chart-line"></i>
+              </button>
+            </div>
+            
+            <div class="user-menu">
+              <div class="user-info modern-user-info">
+                <div class="user-avatar">
+                  <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="user-details">
+                  <span class="user-name" id="userName">ผู้ดูแลระบบ</span>
+                  <span class="user-role">Administrator</span>
+                </div>
+              </div>
+              
+              <div class="action-buttons">
+                <button class="theme-toggle modern-theme-toggle" id="themeToggle" title="เปลี่ยนธีม">
+                  <i class="fas fa-moon"></i>
+                  <i class="fas fa-sun"></i>
+                </button>
+                
+                <div class="dropdown">
+                  <button class="dropdown-toggle btn btn-outline">
+                    <i class="fas fa-cog"></i>
+                    <span>จัดการ</span>
+                  </button>
+                  <div class="dropdown-menu">
+                    <a href="#" id="exportDataBtn">
+                      <i class="fas fa-download"></i>
+                      Export ข้อมูล
+                    </a>
+                    <a href="#" id="clearDataBtn">
+                      <i class="fas fa-trash"></i>
+                      ล้างข้อมูล
+                    </a>
+                    <a href="#" id="settingsBtn">
+                      <i class="fas fa-wrench"></i>
+                      ตั้งค่า
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" id="logoutBtn">
+                      <i class="fas fa-sign-out-alt"></i>
+                      ออกจากระบบ
+                    </a>
+                  </div>
+                </div>
+                
+                <button class="btn btn-primary modern-primary-btn" id="newJobBtn" data-aos="pulse" data-aos-delay="500">
+                  <i class="fas fa-plus-circle"></i>
+                  <span>งานใหม่</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Enhanced Stats Dashboard -->
+      <section class="stats-section modern-stats" data-aos="fade-up">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Dashboard Overview</h2>
+            <div class="time-filter">
+              <button class="filter-btn active" data-period="today">วันนี้</button>
+              <button class="filter-btn" data-period="week">สัปดาห์</button>
+              <button class="filter-btn" data-period="month">เดือน</button>
+            </div>
+          </div>
+          
+          <div class="stats-grid">
+            <div class="stat-card modern-stat-card" data-aos="zoom-in" data-aos-delay="100">
+              <div class="stat-header">
+                <div class="stat-icon pending glow-effect">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-trend">
+                  <i class="fas fa-arrow-up trend-up"></i>
+                  <span>+12%</span>
+                </div>
+              </div>
+              <div class="stat-content">
+                <div class="stat-number" id="pendingCount">0</div>
+                <div class="stat-label">รอรับเครื่อง</div>
+                <div class="stat-progress">
+                  <div class="progress-bar" style="width: 65%"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="stat-card modern-stat-card" data-aos="zoom-in" data-aos-delay="200">
+              <div class="stat-header">
+                <div class="stat-icon progress glow-effect">
+                  <i class="fas fa-tools"></i>
+                </div>
+                <div class="stat-trend">
+                  <i class="fas fa-arrow-up trend-up"></i>
+                  <span>+8%</span>
+                </div>
+              </div>
+              <div class="stat-content">
+                <div class="stat-number" id="progressCount">0</div>
+                <div class="stat-label">กำลังซ่อม</div>
+                <div class="stat-progress">
+                  <div class="progress-bar" style="width: 45%"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="stat-card modern-stat-card" data-aos="zoom-in" data-aos-delay="300">
+              <div class="stat-header">
+                <div class="stat-icon completed glow-effect">
+                  <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-trend">
+                  <i class="fas fa-arrow-up trend-up"></i>
+                  <span>+15%</span>
+                </div>
+              </div>
+              <div class="stat-content">
+                <div class="stat-number" id="completedCount">0</div>
+                <div class="stat-label">เสร็จแล้ว</div>
+                <div class="stat-progress">
+                  <div class="progress-bar" style="width: 85%"></div>
+                </div>
+              </div>
+            </div>
+            
+            <div class="stat-card modern-stat-card revenue-card" data-aos="zoom-in" data-aos-delay="400">
+              <div class="stat-header">
+                <div class="stat-icon revenue glow-effect">
+                  <i class="fas fa-money-bill-trend-up"></i>
+                </div>
+                <div class="stat-trend">
+                  <i class="fas fa-arrow-up trend-up"></i>
+                  <span>+23%</span>
+                </div>
+              </div>
+              <div class="stat-content">
+                <div class="stat-number" id="revenueCount">฿0</div>
+                <div class="stat-label">รายได้วันนี้</div>
+                <div class="revenue-chart">
+                  <canvas id="revenueChart" width="100" height="30"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Quick Stats Row -->
+          <div class="quick-stats" data-aos="fade-up" data-aos-delay="500">
+            <div class="quick-stat-item">
+              <i class="fas fa-users"></i>
+              <div>
+                <span class="quick-number" id="totalCustomers">0</span>
+                <span class="quick-label">ลูกค้าทั้งหมด</span>
+              </div>
+            </div>
+            <div class="quick-stat-item">
+              <i class="fas fa-star"></i>
+              <div>
+                <span class="quick-number">4.8</span>
+                <span class="quick-label">คะแนนเฉลี่ย</span>
+              </div>
+            </div>
+            <div class="quick-stat-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <span class="quick-number">2.5</span>
+                <span class="quick-label">ชั่วโมงเฉลี่ย</span>
+              </div>
+            </div>
+            <div class="quick-stat-item">
+              <i class="fas fa-percentage"></i>
+              <div>
+                <span class="quick-number">96%</span>
+                <span class="quick-label">ความสำเร็จ</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Enhanced Kanban Board -->
+      <section class="kanban-section modern-kanban" data-aos="fade-up">
+        <div class="container">
+          <div class="kanban-header">
+            <h2 class="section-title">
+              <i class="fas fa-project-diagram"></i>
+              Job Management Board
+            </h2>
+            <div class="kanban-controls">
+              <div class="view-options">
+                <button class="view-btn active" data-view="kanban">
+                  <i class="fas fa-columns"></i>
+                  Kanban
+                </button>
+                <button class="view-btn" data-view="list">
+                  <i class="fas fa-list"></i>
+                  List
+                </button>
+                <button class="view-btn" data-view="calendar">
+                  <i class="fas fa-calendar"></i>
+                  Calendar
+                </button>
+              </div>
+              <div class="filter-options">
+                <select id="statusFilter" class="modern-select">
+                  <option value="all">ทุกสถานะ</option>
+                  <option value="urgent">เร่งด่วน</option>
+                  <option value="today">วันนี้</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <div class="kanban-board modern-board">
+            <!-- Column 1: รับเครื่อง -->
+            <div class="kanban-column modern-column" data-status="pending" data-aos="slide-right" data-aos-delay="100">
+              <div class="column-header">
+                <div class="column-info">
+                  <div class="column-icon">
+                    <i class="fas fa-inbox"></i>
+                  </div>
+                  <h3>รับเครื่อง</h3>
+                </div>
+                <div class="column-meta">
+                  <span class="job-count modern-count" id="pendingCounter">0</span>
+                  <button class="column-menu-btn">
+                    <i class="fas fa-ellipsis-v"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="jobs-container modern-container" id="pendingJobs">
+                <div class="add-job-card" onclick="document.getElementById('newJobBtn').click()">
+                  <i class="fas fa-plus"></i>
+                  <span>เพิ่มงานใหม่</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 2: ตรวจเช็ค -->
+            <div class="kanban-column modern-column" data-status="checking" data-aos="slide-right" data-aos-delay="200">
+              <div class="column-header">
+                <div class="column-info">
+                  <div class="column-icon">
+                    <i class="fas fa-search-plus"></i>
+                  </div>
+                  <h3>ตรวจเช็ค</h3>
+                </div>
+                <div class="column-meta">
+                  <span class="job-count modern-count" id="checkingCounter">0</span>
+                  <button class="column-menu-btn">
+                    <i class="fas fa-ellipsis-v"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="jobs-container modern-container" id="checkingJobs"></div>
+            </div>
+
+            <!-- Column 3: รอใบเสนอราคา -->
+            <div class="kanban-column modern-column" data-status="waiting-quote" data-aos="slide-right" data-aos-delay="300">
+              <div class="column-header">
+                <div class="column-info">
+                  <div class="column-icon">
+                    <i class="fas fa-file-invoice"></i>
+                  </div>
+                  <h3>รอใบเสนอราคา</h3>
+                </div>
+                <div class="column-meta">
+                  <span class="job-count modern-count" id="waitingQuoteCounter">0</span>
+                  <button class="column-menu-btn">
+                    <i class="fas fa-ellipsis-v"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="jobs-container modern-container" id="waitingQuoteJobs"></div>
+            </div>
+
+            <!-- Column 4: กำลังซ่อม -->
+            <div class="kanban-column modern-column" data-status="repairing" data-aos="slide-right" data-aos-delay="400">
+              <div class="column-header">
+                <div class="column-info">
+                  <div class="column-icon">
+                    <i class="fas fa-tools"></i>
+                  </div>
+                  <h3>กำลังซ่อม</h3>
+                </div>
+                <div class="column-meta">
+                  <span class="job-count modern-count" id="repairingCounter">0</span>
+                  <button class="column-menu-btn">
+                    <i class="fas fa-ellipsis-v"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="jobs-container modern-container" id="repairingJobs"></div>
+            </div>
+
+            <!-- Column 5: รอรับเครื่อง -->
+            <div class="kanban-column modern-column" data-status="ready" data-aos="slide-right" data-aos-delay="500">
+              <div class="column-header">
+                <div class="column-info">
+                  <div class="column-icon">
+                    <i class="fas fa-bell"></i>
+                  </div>
+                  <h3>รอรับเครื่อง</h3>
+                </div>
+                <div class="column-meta">
+                  <span class="job-count modern-count" id="readyCounter">0</span>
+                  <button class="column-menu-btn">
+                    <i class="fas fa-ellipsis-v"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="jobs-container modern-container" id="readyJobs"></div>
+            </div>
+
+            <!-- Column 6: ปิดงาน -->
+            <div class="kanban-column modern-column" data-status="completed" data-aos="slide-right" data-aos-delay="600">
+              <div class="column-header">
+                <div class="column-info">
+                  <div class="column-icon">
+                    <i class="fas fa-check-double"></i>
+                  </div>
+                  <h3>ปิดงาน</h3>
+                </div>
+                <div class="column-meta">
+                  <span class="job-count modern-count" id="completedCounter">0</span>
+                  <button class="column-menu-btn">
+                    <i class="fas fa-ellipsis-v"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="jobs-container modern-container" id="completedJobs"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Enhanced New Job Modal -->
+    <div id="newJobModal" class="modal modern-modal">
+      <div class="modal-content modern-modal-content">
+        <div class="modal-header modern-modal-header">
+          <div class="modal-title-section">
+            <div class="modal-icon">
+              <i class="fas fa-plus-circle"></i>
+            </div>
+            <div class="modal-title-text">
+              <h2>รับงานซ่อมใหม่</h2>
+              <p>กรอกข้อมูลลูกค้าและอุปกรณ์ที่จะซ่อม</p>
+            </div>
+          </div>
+          <button class="close-modal modern-close" id="closeNewJobModal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        
+        <div class="modal-progress">
+          <div class="progress-steps">
+            <div class="step active" data-step="1">
+              <div class="step-number">1</div>
+              <span>ข้อมูลลูกค้า</span>
+            </div>
+            <div class="step" data-step="2">
+              <div class="step-number">2</div>
+              <span>อุปกรณ์</span>
+            </div>
+            <div class="step" data-step="3">
+              <div class="step-number">3</div>
+              <span>ปัญหา</span>
+            </div>
+            <div class="step" data-step="4">
+              <div class="step-number">4</div>
+              <span>รูปภาพ</span>
+            </div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width: 25%"></div>
+          </div>
+        </div>
+        
+        <form id="newJobForm" class="modal-body modern-modal-body">
+          <!-- Step 1: Customer Info -->
+          <div class="form-step active" data-step="1">
+            <div class="form-section">
+              <div class="section-header">
+                <h3><i class="fas fa-user"></i> ข้อมูลลูกค้า</h3>
+                <p>กรอกข้อมูลการติดต่อลูกค้า</p>
+              </div>
+              <div class="form-row">
+                <div class="form-group modern-form-group">
+                  <label for="customerName">ชื่อ-นามสกุล *</label>
+                  <input type="text" id="customerName" name="customerName" required class="modern-input">
+                  <div class="input-focus-line"></div>
+                </div>
+                <div class="form-group modern-form-group">
+                  <label for="customerPhone">เบอร์โทรศัพท์ *</label>
+                  <input type="tel" id="customerPhone" name="customerPhone" required class="modern-input">
+                  <div class="input-focus-line"></div>
+                </div>
+              </div>
+              <div class="form-group modern-form-group">
+                <label for="customerAddress">ที่อยู่</label>
+                <textarea id="customerAddress" name="customerAddress" rows="2" class="modern-textarea"></textarea>
+                <div class="input-focus-line"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Device Info -->
+          <div class="form-step" data-step="2">
+            <div class="form-section">
+              <div class="section-header">
+                <h3><i class="fas fa-microchip"></i> ข้อมูลอุปกรณ์</h3>
+                <p>ระบุรายละเอียดของอุปกรณ์ที่จะซ่อม</p>
+              </div>
+              <div class="form-row">
+                <div class="form-group modern-form-group">
+                  <label for="deviceType">ประเภทอุปกรณ์ *</label>
+                  <select id="deviceType" name="deviceType" required class="modern-select">
+                    <option value="">เลือกประเภท</option>
+                    <option value="fridge">ตู้เย็น</option>
+                    <option value="ac">เครื่องปรับอากาศ</option>
+                    <option value="washing">เครื่องซักผ้า</option>
+                    <option value="microwave">ไมโครเวฟ</option>
+                    <option value="tv">ทีวี</option>
+                    <option value="fan">พัดลม</option>
+                    <option value="other">อื่นๆ</option>
+                  </select>
+                  <div class="input-focus-line"></div>
+                </div>
+                <div class="form-group modern-form-group">
+                  <label for="deviceBrand">ยี่ห้อ</label>
+                  <input type="text" id="deviceBrand" name="deviceBrand" class="modern-input">
+                  <div class="input-focus-line"></div>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group modern-form-group">
+                  <label for="deviceModel">รุ่น</label>
+                  <input type="text" id="deviceModel" name="deviceModel" class="modern-input">
+                  <div class="input-focus-line"></div>
+                </div>
+                <div class="form-group modern-form-group">
+                  <label for="deviceSerial">Serial Number</label>
+                  <input type="text" id="deviceSerial" name="deviceSerial" class="modern-input">
+                  <div class="input-focus-line"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Problem Description -->
+          <div class="form-step" data-step="3">
+            <div class="form-section">
+              <div class="section-header">
+                <h3><i class="fas fa-exclamation-triangle"></i> อาการเสีย/ปัญหา</h3>
+                <p>อธิบายปัญหาและความเร่งด่วน</p>
+              </div>
+              <div class="form-group modern-form-group">
+                <label for="problemDescription">อธิบายอาการ *</label>
+                <textarea id="problemDescription" name="problemDescription" rows="3" required 
+                  placeholder="เช่น ไม่เย็น, เปิดไม่ติด, มีเสียงดัง, รั่ว..." class="modern-textarea"></textarea>
+                <div class="input-focus-line"></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group modern-form-group">
+                  <label for="urgency">ความเร่งด่วน</label>
+                  <select id="urgency" name="urgency" class="modern-select">
+                    <option value="normal">ปกติ</option>
+                    <option value="urgent">เร่งด่วน (+500 บาท)</option>
+                    <option value="emergency">ฉุกเฉิน (+1000 บาท)</option>
+                  </select>
+                  <div class="input-focus-line"></div>
+                </div>
+                <div class="form-group modern-form-group">
+                  <label for="estimatedCost">ค่าซ่อมคาดการณ์</label>
+                  <input type="number" id="estimatedCost" name="estimatedCost" min="0" placeholder="บาท" class="modern-input">
+                  <div class="input-focus-line"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4: Images -->
+          <div class="form-step" data-step="4">
+            <div class="form-section">
+              <div class="section-header">
+                <h3><i class="fas fa-camera"></i> รูปภาพ (ถ่ายก่อนซ่อม)</h3>
+                <p>อัปโหลดรูปถ่ายอุปกรณ์และอาการเสีย</p>
+              </div>
+              <div class="form-group modern-form-group">
+                <label for="deviceImages">อัปโหลดรูปอุปกรณ์</label>
+                <div class="file-upload-area" id="fileUploadArea">
+                  <i class="fas fa-cloud-upload-alt"></i>
+                  <p>ลากไฟล์มาวาง หรือคลิกเพื่อเลือก</p>
+                  <input type="file" id="deviceImages" name="deviceImages" multiple accept="image/*" hidden>
+                </div>
+                <div class="image-preview modern-image-preview" id="imagePreview"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions modern-form-actions">
+            <button type="button" class="btn btn-secondary" id="prevStepBtn" style="display: none;">
+              <i class="fas fa-arrow-left"></i>
+              ก่อนหน้า
+            </button>
+            <button type="button" class="btn btn-primary" id="nextStepBtn">
+              ถัดไป
+              <i class="fas fa-arrow-right"></i>
+            </button>
+            <button type="submit" class="btn btn-success" id="submitJobBtn" style="display: none;">
+              <i class="fas fa-save"></i>
+              บันทึกงาน
+            </button>
+            <button type="button" class="btn btn-outline" id="cancelNewJob">
+              ยกเลิก
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Enhanced Job Detail Modal -->
+    <div id="jobDetailModal" class="modal modern-modal">
+      <div class="modal-content large modern-modal-content">
+        <div class="modal-header modern-modal-header">
+          <div class="modal-title-section">
+            <div class="modal-icon">
+              <i class="fas fa-file-alt"></i>
+            </div>
+            <div class="modal-title-text">
+              <h2 id="jobDetailTitle">รายละเอียดงาน</h2>
+              <p>ข้อมูลครบถ้วนของงานซ่อม</p>
+            </div>
+          </div>
+          <div class="modal-header-actions">
+            <div class="status-indicator" id="jobStatusIndicator">
+              <span class="status-dot"></span>
+              <span class="status-text">กำลังดำเนินการ</span>
+            </div>
+            <button class="close-modal modern-close" id="closeJobDetailModal">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="modal-tabs">
+          <button class="tab-btn active" data-tab="details">รายละเอียด</button>
+          <button class="tab-btn" data-tab="timeline">Timeline</button>
+          <button class="tab-btn" data-tab="images">รูปภาพ</button>
+          <button class="tab-btn" data-tab="documents">เอกสาร</button>
+          <button class="tab-btn" data-tab="notes">บันทึก</button>
+        </div>
+        
+        <div class="modal-body modern-modal-body" id="jobDetailContent">
+          <!-- Dynamic content will be inserted here -->
+        </div>
+        
+        <div class="modal-footer modern-modal-footer">
+          <div class="footer-actions">
+            <div class="action-group">
+              <button class="btn btn-outline modern-btn" id="printQRBtn">
+                <i class="fas fa-qrcode"></i>
+                <span>พิมพ์ QR</span>
+              </button>
+              <button class="btn btn-info modern-btn" id="createQuoteBtn">
+                <i class="fas fa-file-invoice"></i>
+                <span>ใบเสนอราคา</span>
+              </button>
+              <button class="btn btn-success modern-btn" id="createInvoiceBtn">
+                <i class="fas fa-receipt"></i>
+                <span>ใบเสร็จ</span>
+              </button>
+            </div>
+            <div class="action-group">
+              <button class="btn btn-warning modern-btn" id="sendNotificationBtn">
+                <i class="fas fa-bell"></i>
+                <span>แจ้งเตือน</span>
+              </button>
+              <div class="status-changer">
+                <select id="statusChanger" class="modern-select">
+                  <option value="">เปลี่ยนสถานะ</option>
+                  <option value="pending">รอรับเครื่อง</option>
+                  <option value="checking">ตรวจเช็ค</option>
+                  <option value="waiting-quote">รอใบเสนอราคา</option>
+                  <option value="repairing">กำลังซ่อม</option>
+                  <option value="ready">รอรับเครื่อง</option>
+                  <option value="completed">ปิดงาน</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enhanced Notification Modal -->
+    <div id="notificationModal" class="modal modern-modal">
+      <div class="modal-content modern-modal-content">
+        <div class="modal-header modern-modal-header">
+          <div class="modal-title-section">
+            <div class="modal-icon">
+              <i class="fas fa-bell"></i>
+            </div>
+            <div class="modal-title-text">
+              <h2>ส่งการแจ้งเตือน</h2>
+              <p>เลือกช่องทางและข้อความที่ต้องการส่ง</p>
+            </div>
+          </div>
+          <button class="close-modal modern-close" id="closeNotificationModal">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        
+        <div class="modal-body modern-modal-body">
+          <div class="notification-channels">
+            <div class="channel-option" data-channel="sms">
+              <div class="channel-icon">
+                <i class="fas fa-sms"></i>
+              </div>
+              <div class="channel-info">
+                <h4>SMS</h4>
+                <p>ส่งข้อความผ่าน SMS</p>
+              </div>
+              <input type="radio" name="channel" value="sms" checked>
+            </div>
+            <div class="channel-option" data-channel="line">
+              <div class="channel-icon">
+                <i class="fab fa-line"></i>
+              </div>
+              <div class="channel-info">
+                <h4>LINE</h4>
+                <p>ส่งข้อความผ่าน LINE</p>
+              </div>
+              <input type="radio" name="channel" value="line">
+            </div>
+            <div class="channel-option" data-channel="email">
+              <div class="channel-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="channel-info">
+                <h4>Email</h4>
+                <p>ส่งอีเมลแจ้งเตือน</p>
+              </div>
+              <input type="radio" name="channel" value="email">
+            </div>
+          </div>
+          
+          <div class="notification-content">
+            <div class="form-group modern-form-group">
+              <label for="notificationRecipient">ผู้รับ</label>
+              <input type="text" id="notificationRecipient" class="modern-input" readonly>
+              <div class="input-focus-line"></div>
+            </div>
+            
+            <div class="form-group modern-form-group">
+              <label for="notificationMessage">ข้อความ</label>
+              <textarea id="notificationMessage" rows="4" class="modern-textarea" 
+                placeholder="พิมพ์ข้อความที่ต้องการส่ง..."></textarea>
+              <div class="input-focus-line"></div>
+              <div class="char-count">
+                <span id="charCount">0</span>/160 ตัวอักษร
+              </div>
+            </div>
+            
+            <div class="message-templates">
+              <h4>เทมเพลตข้อความ:</h4>
+              <div class="template-grid">
+                <button class="template-card" data-template="received">
+                  <i class="fas fa-check-circle"></i>
+                  <span>รับเครื่องแล้ว</span>
+                </button>
+                <button class="template-card" data-template="quote">
+                  <i class="fas fa-file-invoice"></i>
+                  <span>ใบเสนอราคา</span>
+                </button>
+                <button class="template-card" data-template="ready">
+                  <i class="fas fa-tools"></i>
+                  <span>ซ่อมเสร็จแล้ว</span>
+                </button>
+                <button class="template-card" data-template="pickup">
+                  <i class="fas fa-bell"></i>
+                  <span>รอรับเครื่อง</span>
+                </button>
+              </div>
+            </div>
+            
+            <div class="notification-preview">
+              <h4>ตัวอย่างข้อความ:</h4>
+              <div class="preview-content" id="messagePreview">
+                <div class="preview-header">
+                  <i class="fas fa-mobile-alt"></i>
+                  <span>SMS Preview</span>
+                </div>
+                <div class="preview-body">
+                  พิมพ์ข้อความเพื่อดูตัวอย่าง...
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="form-actions modern-form-actions">
+            <button type="button" class="btn btn-outline" id="cancelNotification">
+              ยกเลิก
+            </button>
+            <button type="button" class="btn btn-primary" id="sendNotificationConfirm">
+              <i class="fas fa-paper-plane"></i>
+              ส่งข้อความ
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modern Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Modern Context Menu -->
+    <div id="contextMenu" class="context-menu">
+      <div class="context-item" data-action="edit">
+        <i class="fas fa-edit"></i>
+        <span>แก้ไข</span>
+      </div>
+      <div class="context-item" data-action="duplicate">
+        <i class="fas fa-copy"></i>
+        <span>ทำสำเนา</span>
+      </div>
+      <div class="context-item" data-action="print">
+        <i class="fas fa-print"></i>
+        <span>พิมพ์</span>
+      </div>
+      <div class="context-divider"></div>
+      <div class="context-item danger" data-action="delete">
+        <i class="fas fa-trash"></i>
+        <span>ลบ</span>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script type="module" src="/src/enhanced-admin.js"></script>
+    <script>
+      // Initialize AOS
+      AOS.init({
+        duration: 800,
+        offset: 100,
+        once: true,
+        easing: 'ease-out-cubic'
+      });
+
+      // Modern Loading Screen
+      window.addEventListener('load', function() {
+        const loadingScreen = document.getElementById('loadingScreen');
+        setTimeout(() => {
+          loadingScreen.style.opacity = '0';
+          setTimeout(() => {
+            loadingScreen.style.display = 'none';
+          }, 500);
+        }, 1500);
+      });
+
+      // Enhanced Search with Suggestions
+      const searchInput = document.getElementById('searchJobs');
+      const searchSuggestions = document.getElementById('searchSuggestions');
+      
+      searchInput.addEventListener('input', function() {
+        const query = this.value.toLowerCase();
+        if (query.length > 0) {
+          // Show suggestions (mock data for demo)
+          const suggestions = [
+            'งาน #TK001 - ตู้เย็น Samsung',
+            'งาน #TK002 - แอร์ Daikin',
+            'ลูกค้า: นาย สมชาย ใจดี',
+            'เบอร์: 081-234-5678'
+          ].filter(item => item.toLowerCase().includes(query));
+          
+          if (suggestions.length > 0) {
+            searchSuggestions.innerHTML = suggestions
+              .map(item => `<div class="suggestion-item">${item}</div>`)
+              .join('');
+            searchSuggestions.style.display = 'block';
+          } else {
+            searchSuggestions.style.display = 'none';
+          }
+        } else {
+          searchSuggestions.style.display = 'none';
+        }
+      });
+
+      // Modern Dropdown Functionality
+      document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+        toggle.addEventListener('click', function() {
+          const dropdown = this.parentElement;
+          dropdown.classList.toggle('open');
+        });
+      });
+
+      // Close dropdowns when clicking outside
+      document.addEventListener('click', function(e) {
+        if (!e.target.closest('.dropdown')) {
+          document.querySelectorAll('.dropdown.open').forEach(dropdown => {
+            dropdown.classList.remove('open');
+          });
+        }
+      });
+
+      // Toast Notification System
+      function showToast(message, type = 'info', duration = 3000) {
+        const toast = document.createElement('div');
+        toast.className = `toast toast-${type}`;
+        toast.innerHTML = `
+          <div class="toast-content">
+            <i class="fas fa-${type === 'success' ? 'check' : type === 'error' ? 'times' : 'info'}-circle"></i>
+            <span>${message}</span>
+          </div>
+          <button class="toast-close">
+            <i class="fas fa-times"></i>
+          </button>
+        `;
+        
+        document.getElementById('toastContainer').appendChild(toast);
+        
+        // Auto remove
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 300);
+        }, duration);
+        
+        // Manual close
+        toast.querySelector('.toast-close').addEventListener('click', () => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 300);
+        });
+      }
+
+      // Enhanced Kanban Column Interactions
+      document.querySelectorAll('.column-menu-btn').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          // Show column menu
+          console.log('Column menu clicked');
+        });
+      });
+
+      // Performance optimization
+      const animatedElements = document.querySelectorAll('[data-aos]');
+      animatedElements.forEach(el => {
+        el.classList.add('will-change', 'hardware-accelerated');
+      });
+    </script>
+  </body>
+</html>
